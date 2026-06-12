@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Analysis — {{ protein.name }} — Molecular{% endblock %}
+{% block page_title %}Analysis: {{ protein.name }}{% endblock %}
+
+{% block content %}
+<div class="flex items-center gap-3 mb-6">
+  <a href="{{ url_for('analysis.analysis_index', project_id=project.id) }}"
+    class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200">&larr; Analysis</a>
+  <span class="text-gray-300 dark:text-gray-600">/</span>
+  <span class="text-sm font-medium text-gray-900 dark:text-white">{{ protein.name }}</span>
+</div>
+
+<!-- Summary stats -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+  <div class="card p-4"><p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Length</p><p class="text-xl font-bold text-gray-900 dark:text-white mt-1">{{ results.length }} aa</p></div>
+  <div class="card p-4"><p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Mol. Weight</p><p class="text-xl font-bold text-gray-900 dark:text-white mt-1">{{ '%.1f'|format(results.molecular_weight) }} <span class="text-sm font-normal text-gray-400">Da</span></p></div>
+  <div class="card p-4"><p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Theoretical pI</p><p class="text-xl font-bold text-gray-900 dark:text-white mt-1">{{ results.theoretical_pi }}</p></div>
+  <div class="card p-4"><p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Charge (pH 7)</p><p class="text-xl font-bold text-gray-900 dark:text-white mt-1">{{ results.charge_at_ph7 }}</p></div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <!-- SS Propensity -->
+  <div class="card p-6">
+    <h3 class="text-sm font-semibold text-gray-900 dark:text-white mb-4 uppercase tracking-wider">Secondary Structure Propensity</h3>
+    {% set ss = results.secondary_structure %}
+    <div class="space-y-3">
+      <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-600 dark:text-gray-300">Alpha Helix</span><span class="font-medium">{{ ss.helix }}</span></div><div class="h-2 bg-gray-100 dark:bg-gray-800 rounded-full"><div class="h-2 bg-indigo-500 rounded-full" style="width: {{ (ss.helix / 2) * 100 }}%"></div></div></div>
+      <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-600 dark:text-gray-300">Beta Sheet</span><span class="font-medium">{{ ss.sheet }}</span></div><div class="h-2 bg-gray-100 dark:bg-gray-800 rounded-full"><div class="h-2 bg-emerald-500 rounded-full" style="width: {{ (ss.sheet / 2) * 100 }}%"></div></div></div>
+      <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-600 dark:text-gray-300">Turns</span><span class="font-medium">{{ ss.turn }}</span></div><div class="h-2 bg-gray-100 dark:bg-gray-800 rounded-full"><div class="h-2 bg-amber-500 rounded-full" style="width: {{ (ss.turn / 2) * 100 }}%"></div></div></div>
+    </div>
+    <p class="mt-3 text-xs text-gray-400 dark:text-gray-500">Chou-Fasman-like propensity scores. Values &gt; 1.0 indicate higher propensity.</p>
+  </div>
+
+  <!-- AA Composition -->
+  <div class="card p-6">
+    <h3 class="text-sm font-semibold text-gray-900 dark:text-white mb-4 uppercase tracking-wider">Amino Acid Composition</h3>
+    <div class="grid grid-cols-5 gap-1 text-center text-xs">
+      {% for aa, count in results.composition.items() %}
+      <div class="p-1.5 rounded bg-gray-50 dark:bg-gray-800">
+        <span class="font-bold text-gray-900 dark:text-white">{{ aa }}</span>
+        <span class="text-gray-500 dark:text-gray-400 block">{{ count }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- Hydrophobicity Profile -->
+<div class="card p-6 mt-6">
+  <h3 class="text-sm font-semibold text-gray-900 dark:text-white mb-4 uppercase tracking-wider">Hydrophobicity Profile</h3>
+  <div class="h-48 relative">
+    {% set max_score = results.hydrophobicity|map(attribute='score')|max %}
+    {% set min_score = results.hydrophobicity|map(attribute='score')|min %}
+    {% set range = max_score - min_score if max_score != min_score else 1 %}
+    <svg viewBox="0 0 {{ results.hydrophobicity|length }} 100" class="w-full h-full" preserveAspectRatio="none">
+      <polyline
+        fill="none"
+        stroke="rgb(99,102,241)"
+        stroke-width="2"
+        points="{% for p in results.hydrophobicity %}{{ p.position }},{{ 50 - ((p.score - min_score) / range * 40) }} {% endfor %}"
+      />
+      <line x1="0" y1="50" x2="{{ results.hydrophobicity|length }}" y2="50" stroke="rgb(156,163,175)" stroke-width="0.5" stroke-dasharray="2,2"/>
+    </svg>
+  </div>
+  <div class="flex justify-between text-xs text-gray-400 dark:text-gray-500 mt-1">
+    <span>Hydrophobic ({{ '%.2f'|format(max_score) }})</span>
+    <span>Position</span>
+    <span>Hydrophilic ({{ '%.2f'|format(min_score) }})</span>
+  </div>
+</div>
+{% endblock %}

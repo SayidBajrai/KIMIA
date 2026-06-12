@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Mutation Result — Molecular{% endblock %}
+{% block page_title %}Mutation Result{% endblock %}
+
+{% block content %}
+<div class="flex items-center gap-3 mb-6">
+  <a href="{{ url_for('design.design_index', project_id=project.id) }}"
+    class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200">&larr; Design</a>
+  <span class="text-gray-300 dark:text-gray-600">/</span>
+  <span class="text-sm font-medium text-gray-900 dark:text-white">Mutation: {{ result.original }}{{ result.position }}{{ result.mutant }}</span>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <div class="card p-6 lg:col-span-1">
+    <h3 class="text-sm font-semibold text-gray-900 dark:text-white mb-4 uppercase tracking-wider">Mutation Details</h3>
+    <div class="space-y-3 text-sm">
+      <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Protein</span><span class="font-medium">{{ result.protein_name }}</span></div>
+      <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Position</span><span class="font-medium">{{ result.position }}</span></div>
+      <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Original</span><span class="font-medium text-red-600 dark:text-red-400">{{ result.original }}</span></div>
+      <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Mutant</span><span class="font-medium text-emerald-600 dark:text-emerald-400">{{ result.mutant }}</span></div>
+      <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Predicted ddG</span><span class="font-medium">{{ result.impact.predicted_ddG }}</span></div>
+    </div>
+    <a href="{{ url_for('design.design_index', project_id=project.id) }}"
+      class="mt-6 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">New Mutation</a>
+  </div>
+
+  <div class="card p-6 lg:col-span-2">
+    <h3 class="text-sm font-semibold text-gray-900 dark:text-white mb-4 uppercase tracking-wider">Mutated Sequence</h3>
+    <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 font-mono text-xs leading-relaxed break-all max-h-80 overflow-y-auto">
+      {% for i in range(0, result.mutated_sequence|length, 60) %}
+      <div class="flex">
+        <span class="text-gray-400 dark:text-gray-500 w-10 shrink-0 text-right mr-3">{{ i + 1 }}</span>
+        <span class="text-gray-700 dark:text-gray-300">{{ result.mutated_sequence[i:i+60] }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

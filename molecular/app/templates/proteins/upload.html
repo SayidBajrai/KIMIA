@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}Upload Protein — Molecular{% endblock %}
+{% block page_title %}Upload Protein{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl">
+  <div class="flex items-center gap-3 mb-6">
+    <a href="{{ url_for('projects.view_project', project_id=project.id) }}"
+      class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200">&larr; {{ project.name }}</a>
+    <span class="text-gray-300 dark:text-gray-600">/</span>
+    <span class="text-sm font-medium text-gray-900 dark:text-white">Upload Protein</span>
+  </div>
+
+  <form method="POST" enctype="multipart/form-data" class="space-y-6">
+    <div class="card p-6 space-y-5">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Protein Name</label>
+        <input type="text" name="name" class="input-field" placeholder="Leave blank to use filename">
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Molecular File <span class="text-red-500">*</span></label>
+        <div class="border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-xl p-8 text-center hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors cursor-pointer" id="drop-zone">
+          <svg class="w-10 h-10 mx-auto text-gray-300 dark:text-gray-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+          </svg>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">
+            <span class="font-medium text-indigo-600 dark:text-indigo-400">Click to upload</span> or drag and drop
+          </p>
+          <p class="text-xs text-gray-400 dark:text-gray-500">PDB, mmCIF, FASTA, MOL2, SDF (up to 500 MB)</p>
+          <input type="file" name="file" id="file-input" class="hidden" accept=".pdb,.mmcif,.cif,.fasta,.fa,.mol2,.sdf">
+          <div id="file-name" class="mt-3 text-sm font-medium text-indigo-600 dark:text-indigo-400 hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button type="submit" class="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">
+        Upload &amp; Parse
+      </button>
+      <a href="{{ url_for('projects.view_project', project_id=project.id) }}"
+        class="px-5 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('drop-zone').addEventListener('click', function() {
+  document.getElementById('file-input').click();
+});
+document.getElementById('file-input').addEventListener('change', function() {
+  var nameEl = document.getElementById('file-name');
+  if (this.files && this.files[0]) {
+    nameEl.textContent = this.files[0].name;
+    nameEl.classList.remove('hidden');
+  }
+});
+document.getElementById('drop-zone').addEventListener('dragover', function(e) {
+  e.preventDefault();
+  this.classList.add('border-indigo-400', 'dark:border-indigo-500');
+});
+document.getElementById('drop-zone').addEventListener('dragleave', function() {
+  this.classList.remove('border-indigo-400', 'dark:border-indigo-500');
+});
+document.getElementById('drop-zone').addEventListener('drop', function(e) {
+  e.preventDefault();
+  this.classList.remove('border-indigo-400', 'dark:border-indigo-500');
+  var input = document.getElementById('file-input');
+  input.files = e.dataTransfer.files;
+  var event = new Event('change');
+  input.dispatchEvent(event);
+});
+</script>
+{% endblock %}

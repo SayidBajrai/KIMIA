@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Variants — Molecular{% endblock %}
+{% block page_title %}Generated Variants{% endblock %}
+
+{% block content %}
+<div class="flex items-center gap-3 mb-6">
+  <a href="{{ url_for('design.design_index', project_id=project.id) }}"
+    class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200">&larr; Design</a>
+  <span class="text-gray-300 dark:text-gray-600">/</span>
+  <span class="text-sm font-medium text-gray-900 dark:text-white">{{ protein.name }} Variants</span>
+</div>
+
+<p class="text-sm text-gray-500 dark:text-gray-400 mb-4">{{ variants|length }} variants generated at positions {{ positions|map(attribute='__int__')|list|map('+', 1)|join(', ') }}</p>
+
+<div class="overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b border-gray-200 dark:border-gray-700">
+        <th class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400">Position</th>
+        <th class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400">Original</th>
+        <th class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400">Mutant</th>
+        <th class="text-left py-3 px-4 font-medium text-gray-500 dark:text-gray-400">Mutation</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for v in variants %}
+      <tr class="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+        <td class="py-2.5 px-4 text-gray-900 dark:text-white font-mono">{{ v.position + 1 }}</td>
+        <td class="py-2.5 px-4 text-gray-900 dark:text-white font-mono">{{ v.original }}</td>
+        <td class="py-2.5 px-4 text-gray-900 dark:text-white font-mono">{{ v.mutant }}</td>
+        <td class="py-2.5 px-4">
+          <span class="font-mono text-sm">{{ v.original }}{{ v.position + 1 }}{{ v.mutant }}</span>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

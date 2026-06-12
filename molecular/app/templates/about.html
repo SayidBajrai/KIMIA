@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}About — Molecular{% endblock %}
+{% block page_title %}About{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl">
+  <div class="card p-8">
+    <div class="flex items-center gap-4 mb-6">
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white">Molecular</h2>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Version {{ app_version }}</p>
+      </div>
+    </div>
+    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+      Molecular is an AI-powered protein research platform designed for researchers, computational biologists,
+      chemists, and protein engineers. It provides tools for simulating, analyzing, visualizing, designing,
+      and creating proteins — all within a modern, professional interface.
+    </p>
+    <div class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+      <p class="text-sm text-gray-500 dark:text-gray-400">
+        Built with Flask, TailwindCSS, SQLite, and Python 3.12+.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

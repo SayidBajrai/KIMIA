@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ experiment.name }} — Molecular{% endblock %}
+{% block page_title %}{{ experiment.name }}{% endblock %}
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <div class="card p-6 lg:col-span-1">
+    <h3 class="text-sm font-semibold text-gray-900 dark:text-white mb-4 uppercase tracking-wider">Details</h3>
+    <div class="space-y-3 text-sm">
+      <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Type</span><span class="font-medium">{{ experiment.experiment_type }}</span></div>
+      <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Status</span><span class="font-medium {% if experiment.status == 'completed' %}text-emerald-600{% elif experiment.status == 'failed' %}text-red-600{% elif experiment.status == 'running' %}text-amber-600{% endif %}">{{ experiment.status }}</span></div>
+      <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Progress</span><span class="font-medium">{{ experiment.progress }}%</span></div>
+      <div class="w-full h-2 bg-gray-100 dark:bg-gray-800 rounded-full"><div class="h-2 bg-indigo-500 rounded-full transition-all duration-500" style="width:{{ experiment.progress }}%"></div></div>
+      <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Created</span><span>{{ experiment.created_at | date_short }}</span></div>
+      {% if experiment.completed_at %}<div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Completed</span><span>{{ experiment.completed_at | date_short }}</span></div>{% endif %}
+    </div>
+    <div class="mt-6 space-y-2">
+      <form method="POST" action="{{ url_for('experiments.run_experiment', project_id=project.id, experiment_id=experiment.id) }}"><button type="submit" class="w-full px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors {% if experiment.status == 'running' %}opacity-50 cursor-not-allowed{% endif %}" {% if experiment.status == 'running' %}disabled{% endif %}>Run Experiment</button></form>
+      <form method="POST" action="{{ url_for('experiments.delete_experiment', project_id=project.id, experiment_id=experiment.id) }}"><button type="submit" onclick="return confirm('Delete this experiment?')" class="w-full px-4 py-2 rounded-lg border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 text-sm font-medium hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">Delete</button></form>
+    </div>
+  </div>
+  <div class="card p-6 lg:col-span-2">
+    <h3 class="text-sm font-semibold text-gray-900 dark:text-white mb-4 uppercase tracking-wider">Results</h3>
+    {% if experiment.results %}<pre class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 text-xs font-mono overflow-x-auto">{{ experiment.results }}</pre>
+    {% else %}<p class="text-sm text-gray-500 dark:text-gray-400">No results yet. Run the experiment to generate results.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

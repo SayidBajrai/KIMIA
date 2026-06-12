@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Proteins — Molecular{% endblock %}
+{% block page_title %}Proteins in {{ project.name }}{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+  <p class="text-sm text-gray-500 dark:text-gray-400">{{ pagination.total }} protein{{ 's' if pagination.total != 1 }}</p>
+  <a href="{{ url_for('proteins.upload_protein', project_id=project.id) }}"
+    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15m7.5-7.5h-15"/>
+    </svg>
+    Upload
+  </a>
+</div>
+
+{% if proteins %}
+<div class="space-y-3">
+  {% for protein in proteins %}
+  <a href="{{ url_for('proteins.view_protein', project_id=project.id, protein_id=protein.id) }}"
+    class="card p-5 block hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all group">
+    <div class="flex items-start justify-between">
+      <div>
+        <h3 class="font-semibold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">{{ protein.name }}</h3>
+        <div class="mt-2 flex items-center gap-3 text-xs text-gray-400 dark:text-gray-500">
+          <span class="uppercase font-mono">{{ protein.file_format }}</span>
+          {% if protein.sequence_length %}<span>{{ protein.sequence_length }} aa</span>{% endif %}
+          {% if protein.molecular_weight %}<span>{{ '%.1f'|format(protein.molecular_weight) }} Da</span>{% endif %}
+          <span>{{ protein.created_at | date_short }}</span>
+        </div>
+      </div>
+      <svg class="w-5 h-5 text-gray-300 dark:text-gray-600 group-hover:text-indigo-400 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+      </svg>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card p-10 text-center">
+  <svg class="w-16 h-16 mx-auto text-gray-200 dark:text-gray-700 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+  </svg>
+  <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-1">No proteins yet</h3>
+  <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Upload PDB, mmCIF, or FASTA files to get started.</p>
+  <a href="{{ url_for('proteins.upload_protein', project_id=project.id) }}"
+    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15m7.5-7.5h-15"/>
+    </svg>
+    Upload Protein
+  </a>
+</div>
+{% endif %}
+{% endblock %}

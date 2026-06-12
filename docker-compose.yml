@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - MOLECULAR_SECRET_KEY=${MOLECULAR_SECRET_KEY:-change-me-in-production}
+      - MOLECULAR_DEBUG=false
+      - MOLECULAR_DATABASE_URI=postgresql://molecular:molecular@db:5432/molecular
+    volumes:
+      - molecular_data:/app/instance
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=molecular
+      - POSTGRES_PASSWORD=molecular
+      - POSTGRES_DB=molecular
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U molecular"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  molecular_data:
+  postgres_data:

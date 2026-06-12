@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block title %}New Team — Molecular{% endblock %}
+{% block page_title %}Create Team{% endblock %}
+{% block content %}<div class="max-w-2xl"><form method="POST" class="space-y-6"><div class="card p-6 space-y-5"><div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Team Name <span class="text-red-500">*</span></label><input type="text" name="name" required class="input-field" placeholder="e.g. Lab 42"></div><div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Description</label><textarea name="description" rows="3" class="input-field"></textarea></div></div><button type="submit" class="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">Create Team</button></form></div>{% endblock %}

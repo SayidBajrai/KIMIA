@@ -1,0 +1,48 @@
+"""
+Main Blueprint
+~~~~~~~~~~~~~~
+
+Serves the dashboard landing page, settings page (with POST handler),
+and top-level UI routes.
+"""
+
+from flask import Blueprint, flash, redirect, render_template, request, url_for
+
+from ..services import SettingsService
+
+main_bp = Blueprint("main", __name__)
+
+
+@main_bp.route("/")
+def dashboard():
+    """Render the main dashboard page."""
+    return render_template("dashboard.html")
+
+
+@main_bp.route("/about")
+def about():
+    """Render the about / version page."""
+    return render_template("about.html")
+
+
+@main_bp.route("/settings", methods=["GET", "POST"])
+def settings():
+    """Render the settings page and handle form submissions."""
+    from flask import current_app
+
+    if request.method == "POST":
+        updates = {
+            "ai_provider": request.form.get("ai_provider", "deepseek"),
+            "ai_api_key": request.form.get("ai_api_key", ""),
+            "ai_api_endpoint": request.form.get("ai_api_endpoint", "https://api.deepseek.com").rstrip("/"),
+            "ai_model": request.form.get("ai_model", "deepseek-chat"),
+            "ai_max_tokens": int(request.form.get("ai_max_tokens", 2048)),
+            "ai_temperature": float(request.form.get("ai_temperature", 0.7)),
+            "ai_system_prompt": request.form.get("ai_system_prompt", ""),
+        }
+        SettingsService.save(current_app._get_current_object(), updates)
+        flash("Settings saved successfully.", "success")
+        return redirect(url_for("main.settings"))
+
+    settings_data = SettingsService.load(current_app._get_current_object())
+    return render_template("settings.html", settings=settings_data)

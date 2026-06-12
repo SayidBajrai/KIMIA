@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}Simulation — Molecular{% endblock %}
+{% block page_title %}Molecular Dynamics{% endblock %}
+
+{% block content %}
+<div class="flex items-center gap-3 mb-6">
+  <a href="{{ url_for('projects.view_project', project_id=project.id) }}"
+    class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200">&larr; {{ project.name }}</a>
+  <span class="text-gray-300 dark:text-gray-600">/</span>
+  <span class="text-sm font-medium text-gray-900 dark:text-white">Simulation</span>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <!-- Available engines -->
+  <div class="card p-5 lg:col-span-1">
+    <h3 class="text-sm font-semibold text-gray-900 dark:text-white mb-4 uppercase tracking-wider">Available Engines</h3>
+    {% if plugins %}
+    <div class="space-y-3">
+      {% for key in plugins %}
+      <div class="flex items-center gap-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-800">
+        <div class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-gray-900 dark:text-white capitalize">{{ key }}</p>
+          <p class="text-xs text-gray-400 dark:text-gray-500">Plugin registered</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-sm text-gray-500 dark:text-gray-400">No simulation engines registered.</p>
+    {% endif %}
+  </div>
+
+  <!-- Run form -->
+  <div class="card p-5 lg:col-span-2">
+    <h3 class="text-sm font-semibold text-gray-900 dark:text-white mb-4 uppercase tracking-wider">Run Simulation</h3>
+    <form method="POST" action="{{ url_for('simulation.run_simulation', project_id=project.id) }}" class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Engine</label>
+          <select name="plugin" class="input-field" required>
+            {% for key in plugins %}
+            <option value="{{ key }}">{{ key|capitalize }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Protein</label>
+          <select name="protein_id" class="input-field">
+            <option value="">-- Select --</option>
+            {% for p in proteins %}
+            <option value="{{ p.id }}">{{ p.name }} ({{ p.file_format }})</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Steps</label>
+          <input type="number" name="steps" value="1000" min="100" max="10000000" class="input-field">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Temperature (K)</label>
+          <input type="number" name="temperature" value="300" min="200" max="500" step="10" class="input-field">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Force Field</label>
+          <select name="force_field" class="input-field">
+            <option value="amber14-all">Amber14-all</option>
+            <option value="amber99sb-ildn">Amber99SB-ILDN</option>
+            <option value="charmm36">CHARMM36</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">
+        <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"/>
+        </svg>
+        Queue Simulation
+      </button>
+    </form>
+
+    <div class="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700">
+      <h4 class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">About</h4>
+      <p class="text-xs text-gray-400 dark:text-gray-500 leading-relaxed">
+        Simulations require the corresponding engine to be installed on your system.
+        OpenMM can be installed via <code class="text-indigo-600 dark:text-indigo-400">pip install openmm</code>.
+        GROMACS must be installed separately from <a href="https://www.gromacs.org/" class="text-indigo-600 dark:text-indigo-400 hover:underline" target="_blank">gromacs.org</a>.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

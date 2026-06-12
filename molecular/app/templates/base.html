@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Molecular — AI-Powered Protein Research Platform" />
+  <title>{% block title %}Molecular{% endblock %}</title>
+
+  <!-- TailwindCSS (compiled output) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}" />
+  <!-- Custom overrides -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}" />
+
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 antialiased transition-colors duration-200">
+
+  <!-- ============================================================ -->
+  <!-- Persistent theme script (runs before DOM paint)              -->
+  <!-- ============================================================ -->
+  <script>
+    (function() {
+      var stored = localStorage.getItem('molecular-theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = stored || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
+
+  <!-- ============================================================ -->
+  <!-- Layout wrapper                                               -->
+  <!-- ============================================================ -->
+  <div class="flex h-screen overflow-hidden">
+
+    {# -- Sidebar ------------------------------------------------- #}
+    {% include 'sidebar.html' %}
+
+    <!-- ========================================================== -->
+    <!-- Main content area                                          -->
+    <!-- ========================================================== -->
+    <div class="flex flex-col flex-1 min-w-0">
+
+      {# -- Top navigation bar ------------------------------------ #}
+      {% include 'navbar.html' %}
+
+      <!-- Page content -->
+      <main class="flex-1 overflow-y-auto p-6 lg:p-8">
+        {% block flash_messages %}
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              <div class="space-y-2 mb-6">
+                {% for category, message in messages %}
+                  <div class="flash-message flash-{{ category }} rounded-lg px-4 py-3 text-sm font-medium
+                    {% if category == 'error' %}bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300
+                    {% elif category == 'success' %}bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300
+                    {% elif category == 'info' %}bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300
+                    {% else %}bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300
+                    {% endif %}">
+                    {{ message }}
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endwith %}
+        {% endblock %}
+
+        {% block content %}
+          <!-- Page-specific content goes here -->
+        {% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Global JavaScript                                            -->
+  <!-- ============================================================ -->
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

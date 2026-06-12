@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Visualization — Molecular{% endblock %}
+{% block page_title %}Data Visualization{% endblock %}
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <div class="card p-5 lg:col-span-1">
+    <h3 class="text-sm font-semibold text-gray-900 dark:text-white mb-4 uppercase tracking-wider">Controls</h3>
+    <div class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Chart Type</label>
+        <select id="chart-type" class="input-field">
+          <option value="scatter">Scatter</option>
+          <option value="bar">Bar</option>
+          <option value="line">Line</option>
+          <option value="heatmap">Heatmap</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Data Source</label>
+        <select id="data-source" class="input-field">
+          <option value="hydrophobicity">Hydrophobicity Profile</option>
+          <option value="composition">Amino Acid Composition</option>
+          <option value="rmsf">RMSF (trajectory)</option>
+        </select>
+      </div>
+      <button id="render-chart" class="w-full px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">Render Chart</button>
+      <p class="text-xs text-gray-400 dark:text-gray-500">Powered by Plotly.js. Charts render client-side from analysis data.</p>
+    </div>
+  </div>
+  <div class="card p-5 lg:col-span-2">
+    <div id="plotly-chart" style="width:100%;height:450px;"></div>
+    <div id="chart-placeholder" class="flex items-center justify-center h-[450px] text-gray-400 dark:text-gray-500 text-sm">Select options and click "Render Chart"</div>
+  </div>
+</div>
+{% endblock %}
+{% block head_extra %}
+<script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById('render-chart')?.addEventListener('click', function() {
+  var chartEl = document.getElementById('plotly-chart');
+  var placeholder = document.getElementById('chart-placeholder');
+  var chartType = document.getElementById('chart-type').value;
+  var dataSource = document.getElementById('data-source').value;
+
+  placeholder.style.display = 'none';
+
+  // Demo data for visualization
+  var x = Array.from({length: 20}, function(_, i) { return i + 1; });
+  var y = x.map(function(v) { return Math.sin(v * 0.5) * 2 + Math.random(); });
+
+  var trace;
+  if (chartType === 'heatmap') {
+    var z = Array.from({length: 10}, function() {
+      return Array.from({length: 10}, function() { return Math.random(); });
+    });
+    trace = {z: z, type: 'heatmap', colorscale: 'Viridis'};
+  } else {
+    trace = {x: x, y: y, type: chartType, mode: 'lines+markers', marker: {color: '#6366f1'}, line: {color: '#6366f1'}};
+  }
+
+  Plotly.newPlot(chartEl, [trace], {
+    margin: {t: 20, r: 20, b: 40, l: 50},
+    paper_bgcolor: 'rgba(0,0,0,0)',
+    plot_bgcolor: 'rgba(0,0,0,0)',
+    font: {color: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'}
+  }, {responsive: true});
+});
+</script>
+{% endblock %}

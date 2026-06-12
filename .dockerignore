@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.instance/
+dist/
+build/
+*.egg-info/
+.git/
+.gitignore
+README.md
+*.bat
+node_modules/

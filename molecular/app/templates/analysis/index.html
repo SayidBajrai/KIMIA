@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Analysis — Molecular{% endblock %}
+{% block page_title %}Sequence Analysis{% endblock %}
+
+{% block content %}
+<div class="flex items-center gap-3 mb-6">
+  <a href="{{ url_for('projects.view_project', project_id=project.id) }}"
+    class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200">&larr; {{ project.name }}</a>
+  <span class="text-gray-300 dark:text-gray-600">/</span>
+  <span class="text-sm font-medium text-gray-900 dark:text-white">Analysis</span>
+</div>
+
+{% if proteins %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+  {% for protein in proteins %}
+  <a href="{{ url_for('analysis.analyze_protein', project_id=project.id, protein_id=protein.id) }}"
+    class="card p-5 hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all group">
+    <h3 class="font-semibold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">{{ protein.name }}</h3>
+    <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">
+      {% if protein.sequence_length %}{{ protein.sequence_length }} aa &middot; {% endif %}
+      <span class="uppercase font-mono">{{ protein.file_format }}</span>
+    </p>
+    {% if protein.sequence %}
+    <p class="mt-2 text-xs text-emerald-600 dark:text-emerald-400">Sequence available</p>
+    {% else %}
+    <p class="mt-2 text-xs text-amber-600 dark:text-amber-400">No sequence</p>
+    {% endif %}
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card p-10 text-center">
+  <p class="text-gray-500 dark:text-gray-400">No proteins in this project yet.</p>
+  <a href="{{ url_for('proteins.upload_protein', project_id=project.id) }}" class="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-500">Upload a protein to analyse.</a>
+</div>
+{% endif %}
+{% endblock %}

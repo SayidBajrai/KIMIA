@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}MSA Viewer — Molecular{% endblock %}
+{% block page_title %}Multiple Sequence Alignment{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto"><div class="card p-6"><p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Multiple Sequence Alignment viewer. Paste sequences in FASTA format to visualise alignments.</p><form class="space-y-4"><div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Sequences (FASTA)</label><textarea id="msa-input" rows="8" class="input-field font-mono text-sm" placeholder=">Sequence1&#10;MVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTFSYGVQCFSRYPDHMKRHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK&#10;>Sequence2&#10;MVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTFSHAVQCFSRYPDHMKRHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK"></textarea></div><button type="button" id="align-btn" class="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">View Alignment</button></form><div id="msa-output" class="mt-6 hidden"><div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 font-mono text-xs leading-relaxed overflow-x-auto" id="msa-display"></div></div></div></div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById('align-btn')?.addEventListener('click', function() {
+  var input = document.getElementById('msa-input').value.trim();
+  var output = document.getElementById('msa-output');
+  var display = document.getElementById('msa-display');
+  if (!input) return;
+  var lines = input.split('\n');
+  var seqs = []; var current = '';
+  for (var i = 0; i < lines.length; i++) {
+    if (lines[i].startsWith('>')) {
+      if (current) seqs.push(current);
+      current = '';
+    } else {
+      current += lines[i].trim();
+    }
+  }
+  if (current) seqs.push(current);
+  if (seqs.length < 2) { display.textContent = 'Need at least 2 sequences.'; output.classList.remove('hidden'); return; }
+  var html = '';
+  var names = ['Seq1', 'Seq2'];
+  for (var s = 0; s < Math.min(seqs.length, 2); s++) {
+    html += '<div class="flex"><span class="text-indigo-600 dark:text-indigo-400 w-12 shrink-0 text-right mr-2 font-semibold">' + names[s] + '</span><span class="text-gray-700 dark:text-gray-300">';
+    for (var i = 0; i < seqs[s].length; i++) {
+      var c = seqs[s][i];
+      var match = (seqs.length > 1 && i < seqs[1-s].length) ? (c === seqs[1-s][i] ? 'text-green-600 dark:text-green-400' : 'text-red-500 dark:text-red-400') : 'text-gray-400';
+      html += '<span class="' + match + '">' + c + '</span>';
+    }
+    html += '</span></div>';
+  }
+  display.innerHTML = html;
+  output.classList.remove('hidden');
+});
+</script>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Edit {{ project.name }} — Molecular{% endblock %}
+{% block page_title %}Edit Project{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl">
+  <form method="POST" class="space-y-6">
+    <div class="card p-6 space-y-5">
+      <div>
+        <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+          Project Name <span class="text-red-500">*</span>
+        </label>
+        <input type="text" id="name" name="name" required value="{{ project.name }}"
+          class="input-field">
+      </div>
+
+      <div>
+        <label for="description" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+          Description
+        </label>
+        <textarea id="description" name="description" rows="4"
+          class="input-field">{{ project.description }}</textarea>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button type="submit"
+        class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">
+        Save Changes
+      </button>
+      <a href="{{ url_for('projects.view_project', project_id=project.id) }}"
+        class="px-5 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+        Cancel
+      </a>
+    </div>
+  </form>
+
+  <div class="mt-10 pt-6 border-t border-gray-200 dark:border-gray-800">
+    <h3 class="text-sm font-medium text-red-600 dark:text-red-400 mb-2">Danger Zone</h3>
+    <form method="POST" action="{{ url_for('projects.delete_project', project_id=project.id) }}">
+      <button type="submit" onclick="return confirm('Permanently delete this project and all its data? This cannot be undone.')"
+        class="px-4 py-2 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-sm font-medium hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors border border-red-200 dark:border-red-800">
+        Delete Project
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

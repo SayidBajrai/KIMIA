@@ -1,0 +1,188 @@
+﻿{% extends 'base.html' %}
+{% block title %}Settings — Molecular{% endblock %}
+{% block page_title %}Settings{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl space-y-6">
+  <!-- AI Configuration -->
+  <form method="POST" action="{{ url_for('main.settings') }}" class="card p-6 space-y-4">
+    <h3 class="text-base font-semibold text-gray-900 dark:text-white">AI Research Assistant</h3>
+    <p class="text-xs text-gray-500 dark:text-gray-400">Configure your AI provider. Your API key is stored locally and never sent to our servers.</p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Provider</label>
+        <select name="ai_provider" class="input-field">
+          <option value="deepseek" {{ 'selected' if settings.ai_provider == 'deepseek' else '' }}>DeepSeek</option>
+          <option value="openai" {{ 'selected' if settings.ai_provider == 'openai' else '' }}>OpenAI</option>
+          <option value="custom" {{ 'selected' if settings.ai_provider == 'custom' else '' }}>Custom (OpenAI-compatible)</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Model</label>
+        <input type="text" name="ai_model" value="{{ settings.ai_model }}"
+          class="input-field" placeholder="deepseek-chat">
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">API Key</label>
+      <div class="relative">
+        <input type="password" name="ai_api_key" value="{{ settings.ai_api_key }}"
+          class="input-field pr-10" placeholder="sk-..." id="api-key-input">
+        <button type="button" onclick="toggleApiKey()"
+          class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">API Endpoint</label>
+      <input type="text" name="ai_api_endpoint" value="{{ settings.ai_api_endpoint }}"
+        class="input-field" placeholder="https://api.deepseek.com">
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Max Tokens</label>
+        <input type="number" name="ai_max_tokens" value="{{ settings.ai_max_tokens }}"
+          class="input-field" min="64" max="8192">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Temperature</label>
+        <input type="number" name="ai_temperature" value="{{ settings.ai_temperature }}"
+          class="input-field" min="0" max="2" step="0.1">
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">System Prompt</label>
+      <textarea name="ai_system_prompt" rows="3" class="input-field">{{ settings.ai_system_prompt }}</textarea>
+    </div>
+
+    <div class="pt-2">
+      <button type="submit"
+        class="px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">
+        Save Settings
+      </button>
+      <a href="{{ url_for('ai.chat_page') }}"
+        class="ml-2 px-5 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+        Open AI Chat
+      </a>
+    </div>
+  </form>
+
+  <!-- Database Configuration -->
+  <form method="POST" action="{{ url_for('main.settings') }}" class="card p-6 space-y-4">
+    <h3 class="text-base font-semibold text-gray-900 dark:text-white">Database Connection</h3>
+    <p class="text-xs text-gray-500 dark:text-gray-400">Configure your database connection. Changes take effect on next application restart.</p>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Database Engine</label>
+      <select name="db_engine" class="input-field">
+        <option value="sqlite" {{ 'selected' if settings.db_engine == 'sqlite' else '' }}>SQLite (default)</option>
+        <option value="postgresql" {{ 'selected' if settings.db_engine == 'postgresql' else '' }}>PostgreSQL</option>
+      </select>
+    </div>
+
+    <div id="pg-settings" class="space-y-4 {{ 'hidden' if settings.db_engine != 'postgresql' else '' }}">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Host</label>
+          <input type="text" name="db_host" value="{{ settings.db_host }}" class="input-field" placeholder="localhost">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Port</label>
+          <input type="number" name="db_port" value="{{ settings.db_port }}" class="input-field" min="1" max="65535">
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Database Name</label>
+          <input type="text" name="db_name" value="{{ settings.db_name }}" class="input-field" placeholder="molecular">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Username</label>
+          <input type="text" name="db_user" value="{{ settings.db_user }}" class="input-field" placeholder="molecular">
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
+        <input type="password" name="db_password" value="{{ settings.db_password }}" class="input-field" placeholder="PostgreSQL password">
+      </div>
+    </div>
+
+    <div class="pt-2">
+      <button type="submit" class="px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">Save Settings</button>
+    </div>
+  </form>
+
+  <script>
+  document.querySelector('[name="db_engine"]')?.addEventListener('change', function() {
+    document.getElementById('pg-settings').classList.toggle('hidden', this.value !== 'postgresql');
+  });
+  </script>
+
+  <!-- Appearance -->
+  <div class="card p-6">
+    <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-4">Appearance</h3>
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-sm font-medium text-gray-700 dark:text-gray-300">Theme</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Toggle between light and dark mode</p>
+      </div>
+      <button id="settings-theme-toggle"
+        class="px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+        <span class="dark:hidden">Switch to Dark Mode</span>
+        <span class="hidden dark:inline">Switch to Light Mode</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- About -->
+  <div class="card p-6">
+    <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-4">About</h3>
+    <div class="space-y-2 text-sm">
+      <div class="flex justify-between">
+        <span class="text-gray-500 dark:text-gray-400">Application</span>
+        <span class="text-gray-900 dark:text-white font-medium">Molecular</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-gray-500 dark:text-gray-400">Version</span>
+        <span class="text-gray-900 dark:text-white font-medium">{{ app_version }}</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-gray-500 dark:text-gray-400">Python</span>
+        <span class="text-gray-900 dark:text-white font-medium">3.12+</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-gray-500 dark:text-gray-400">Database</span>
+        <span class="text-gray-900 dark:text-white font-medium">{{ 'PostgreSQL' if settings.db_engine == 'postgresql' else 'SQLite' }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function toggleApiKey() {
+  var input = document.getElementById('api-key-input');
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+document.getElementById('settings-theme-toggle')?.addEventListener('click', function() {
+  var html = document.documentElement;
+  var isDark = html.classList.toggle('dark');
+  html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  localStorage.setItem('molecular-theme', isDark ? 'dark' : 'light');
+
+  var spans = this.querySelectorAll('span');
+  spans.forEach(function(s) { s.classList.toggle('dark:hidden'); s.classList.toggle('hidden'); });
+});
+</script>
+{% endblock %}

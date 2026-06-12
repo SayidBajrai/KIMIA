@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Design — Molecular{% endblock %}
+{% block page_title %}Protein Design{% endblock %}
+
+{% block content %}
+<div class="flex items-center gap-3 mb-6">
+  <a href="{{ url_for('projects.view_project', project_id=project.id) }}"
+    class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200">&larr; {{ project.name }}</a>
+  <span class="text-gray-300 dark:text-gray-600">/</span>
+  <span class="text-sm font-medium text-gray-900 dark:text-white">Design</span>
+</div>
+
+{% if proteins %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+  {% for protein in proteins %}
+  <div class="card p-5">
+    <h3 class="font-semibold text-gray-900 dark:text-white">{{ protein.name }}</h3>
+    <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">
+      {% if protein.sequence_length %}{{ protein.sequence_length }} aa{% endif %}
+    </p>
+    {% if protein.sequence %}
+    <div class="mt-4 space-y-2">
+      <form method="POST" action="{{ url_for('design.mutate_protein', project_id=project.id) }}" class="space-y-2">
+        <input type="hidden" name="protein_id" value="{{ protein.id }}">
+        <div class="flex gap-2">
+          <input type="number" name="position" placeholder="Position" class="input-field w-24 text-sm" min="1" max="{{ protein.sequence_length }}" required>
+          <input type="text" name="new_residue" placeholder="New aa (e.g. A)" class="input-field w-20 text-sm uppercase" maxlength="1" required>
+          <button type="submit" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium transition-colors">Mutate</button>
+        </div>
+      </form>
+      <form method="POST" action="{{ url_for('design.generate_variants', project_id=project.id) }}" class="flex gap-2">
+        <input type="hidden" name="protein_id" value="{{ protein.id }}">
+        <input type="text" name="positions" placeholder="Positions (e.g. 5,10,15)" class="input-field flex-1 text-sm" required>
+        <button type="submit" class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-xs font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">Variants</button>
+      </form>
+    </div>
+    {% else %}
+    <p class="mt-2 text-xs text-amber-600 dark:text-amber-400">No sequence available</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card p-10 text-center">
+  <p class="text-gray-500 dark:text-gray-400">No proteins in this project yet.</p>
+  <a href="{{ url_for('proteins.upload_protein', project_id=project.id) }}" class="mt-3 text-sm font-medium text-indigo-600 dark:text-indigo-400">Upload a protein to start designing.</a>
+</div>
+{% endif %}
+{% endblock %}
