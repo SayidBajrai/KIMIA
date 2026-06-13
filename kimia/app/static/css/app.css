@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================ */
+/* Base layer                                                    */
+/* ============================================================ */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight;
+  }
+}
+
+/* ============================================================ */
+/* Component layer                                               */
+/* ============================================================ */
+@layer components {
+  /* ---- Cards ------------------------------------------------- */
+  .card {
+    @apply bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl transition-shadow duration-200;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-lg hover:border-gray-300 dark:hover:border-gray-700;
+  }
+
+  /* ---- Sidebar links ----------------------------------------- */
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium
+           text-gray-600 dark:text-gray-400
+           hover:bg-gray-100 dark:hover:bg-gray-800
+           hover:text-gray-900 dark:hover:text-gray-100
+           transition-colors duration-150;
+  }
+
+  .sidebar-link.active {
+    @apply bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white;
+  }
+
+
+  /* ---- Sidebar collapsed state ---- */
+  #sidebar.collapsed { width: 4rem !important; }
+  #sidebar.collapsed .sidebar-link { justify-content: center; gap: 0; padding: 0.5rem; }
+  #sidebar.collapsed .sidebar-link span { display: none; }
+  #sidebar.collapsed .brand-text { display: none; }
+  #sidebar.collapsed .sidebar-link svg { width: 1.25rem; height: 1.25rem; }
+  #sidebar.collapsed .sidebar-toggle svg { transform: rotate(180deg); }
+  /* ---- Form inputs ------------------------------------------- */
+  .input-field {
+    @apply block w-full rounded-lg border border-gray-200 dark:border-gray-700
+           bg-white dark:bg-gray-900
+           px-3 py-2 text-sm
+           text-gray-900 dark:text-gray-100
+           placeholder-gray-400 dark:placeholder-gray-500
+           focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500
+           transition-colors duration-150;
+  }
+
+  /* ---- Buttons ----------------------------------------------- */
+  .btn-primary {
+    @apply inline-flex items-center gap-1.5 px-4 py-2 rounded-lg
+           bg-indigo-600 hover:bg-indigo-700
+           text-white text-sm font-medium
+           transition-colors duration-150;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-1.5 px-4 py-2 rounded-lg
+           border border-gray-200 dark:border-gray-700
+           text-gray-700 dark:text-gray-300 text-sm font-medium
+           hover:bg-gray-50 dark:hover:bg-gray-800
+           transition-colors duration-150;
+  }
+}
+
+/* ============================================================ */
+/* Utility layer                                                 */
+/* ============================================================ */
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* ============================================================ */
+/* Flash message animations                                      */
+/* ============================================================ */
+.flash-message {
+  animation: flash-slide-in 0.3s ease-out;
+}
+
+@keyframes flash-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================ */
+/* Scrollbar styling                                             */
+/* ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-200 dark:bg-gray-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-300 dark:bg-gray-600;
+}

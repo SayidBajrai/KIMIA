@@ -1,6 +1,6 @@
 @echo off
 REM ===========================================================================
-REM Molecular ù Start Script (Windows)
+REM Molecular ÔøΩ Start Script (Windows)
 REM ===========================================================================
 REM Activates the virtual environment, launches the Flask development server,
 REM and opens the browser.
@@ -12,7 +12,7 @@ title Molecular
 
 echo.
 echo ==========================================================================
-echo  Molecular ù AI-Powered Protein Research Platform
+echo  Molecular ÔøΩ AI-Powered Protein Research Platform
 echo  Starting application...
 echo ==========================================================================
 echo.
@@ -32,7 +32,7 @@ if not exist "%VENV_DIR%\Scripts\activate.bat" (
 call "%VENV_DIR%\Scripts\activate.bat"
 
 :: --- Set Flask environment --------------------------------------------------
-set FLASK_APP=molecular
+set FLASK_APP=kimia
 set FLASK_ENV=development
 set MOLECULAR_DEBUG=true
 

@@ -1,6 +1,6 @@
 @echo off
 REM ===========================================================================
-REM Molecular  Setup Script (Windows)
+REM Molecular ï¿½ Setup Script (Windows)
 REM ===========================================================================
 REM Creates a virtual environment, installs dependencies, creates the
 REM instance/data directory, and sets up TailwindCSS.
@@ -12,7 +12,7 @@ title Molecular Setup
 
 echo.
 echo ==========================================================================
-echo  Molecular  AI-Powered Protein Research Platform
+echo  Molecular ï¿½ AI-Powered Protein Research Platform
 echo  Setup Script
 echo ==========================================================================
 echo.
@@ -65,7 +65,7 @@ if !errorlevel! equ 0 (
         echo   [OK]
         echo [4b/7] Building TailwindCSS stylesheet...
         npm run tailwind:dev >nul 2>&1
-        if exist "%APP_DIR%molecular\app\static\css\output.css" (
+        if exist "%APP_DIR%kimia\app\static\css\output.css" (
             echo   [OK]
         ) else (
             echo   [WARN] TailwindCSS build could not generate output.css; continuing...

@@ -14,7 +14,7 @@ Usage
 import webbrowser
 from threading import Timer
 
-from molecular import create_app
+from kimia import create_app
 
 app = create_app()
 
@@ -28,5 +28,5 @@ def open_browser() -> None:
 if __name__ == "__main__":
     # Open browser after a short delay so the server is ready.
     from threading import Timer
-    Timer(1.5, open_browser).start()
+    # Timer(1.5, open_browser).start()
     app.run(debug=True, host="0.0.0.0", port=5111)

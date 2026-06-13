@@ -17,11 +17,11 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PROJECT_ROOT))
 os.chdir(str(PROJECT_ROOT))
-os.environ.setdefault("FLASK_APP", "molecular")
+os.environ.setdefault("FLASK_APP", "kimia")
 
-from molecular import create_app
-from molecular.app.services.protein_parser import ProteinParser
-from molecular.app.services.storage_service import StorageService
+from kimia import create_app
+from kimia.app.services.protein_parser import ProteinParser
+from kimia.app.services.storage_service import StorageService
 
 app = create_app()
 

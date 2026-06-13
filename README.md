@@ -1,9 +1,9 @@
-# Molecular
+# KIMIA
 
 > **AI-Powered Protein Research Platform**  
 > *Simulate · Analyze · Visualize · Design · Create*
 
-Molecular is a next-generation desktop/web application for researchers, computational biologists, chemists, protein engineers, and molecular scientists. It provides a modern, professional interface for protein simulation, analysis, visualization, design, and AI-assisted workflows — all within a clean, scientific-grade UI with full dark/light theme support.
+KIMIA is a next-generation desktop/web application for researchers, computational biologists, chemists, protein engineers, and molecular scientists. It provides a modern, professional interface for protein simulation, analysis, visualization, design, and AI-assisted workflows — all within a clean, scientific-grade UI with full dark/light theme support.
 
 Data is stored as JSON files in `instance/data/` — no database setup required.
 
@@ -48,10 +48,13 @@ Plugin-based: **OpenMM** (Python), **GROMACS** (CLI), **Rosetta** (CLI). Each pl
 ### 7. Experiment Tracking
 Full lifecycle: create, run (with simulated progress), view results, delete. Supported types: Analysis, Simulation, Design, AI Analysis.
 
-### 8. User Authentication
+### 8. Dark Mode & Sidebar
+Dark/light theme with OS detection and manual toggle. **Collapsible sidebar** for maximised workspace area.
+
+### 9. User Authentication
 **Flask-Login** auth with registration, login/logout, profile. **Role-based access**: admin, editor, viewer. **Teams**: create teams, add members by email, share projects.
 
-### 9. Additional Tools
+### 10. Additional Tools
 - **Plotly.js** interactive charts (scatter, bar, line, heatmap)
 - **MSA Viewer** — paste FASTA sequences, visualise alignment with colour-coded matches/mismatches
 - **AlphaFold placeholder** — sequence submission for structure prediction
@@ -63,8 +66,8 @@ Full lifecycle: create, run (with simulated progress), view results, delete. Sup
 ## Architecture
 
 ```
-molecular/
-├── molecular/                          # Application package
+kimia/
+├── kimia/                          # Application package
 │   ├── __init__.py                     # App factory (create_app)
 │   ├── config.py                       # Dev/Prod/Test configuration
 │   ├── cli.py                          # CLI commands (list-routes)
@@ -90,8 +93,9 @@ molecular/
 │   │   ├── simulation/plugins/         # OpenMM, GROMACS, Rosetta
 │   │   ├── ai/                         # DeepSeek provider + factory
 │   │   └── utils/                      # File helpers
-├── tests/                              # pytest tests
-├── Dockerfile + docker-compose.yml     # Production deployment
+├── sample_data/                    # Sample PDB, FASTA, SDF files for testing
+├── tests/                          # pytest + E2E Playwright tests
+├── Dockerfile + docker-compose.yml # Production deployment
 ├── run.py, setup.bat, start.bat
 └── requirements.txt, package.json, tailwind.config.js
 ```
@@ -154,7 +158,7 @@ Copy `.env.example` to `.env` and adjust:
 
 ```env
 # Flask
-FLASK_APP=molecular
+FLASK_APP=kimia
 FLASK_ENV=development
 MOLECULAR_DEBUG=true
 MOLECULAR_SECRET_KEY=your-secret-key
@@ -197,14 +201,42 @@ pytest -v
 
 ### E2E Tests (Playwright + resource monitoring)
 ```batch
-test_case.bat
+tests\test_case.bat
 ```
 
-The E2E test suite:
-- Starts a Flask server automatically (port 5000)
-- Tests page loading, auth, projects, settings, analysis, design, simulation, dark mode, 404
+The comprehensive E2E test suite covers **56+ tests** across **15 groups**:
+
+| Group | Tests | Description |
+|-------|-------|-------------|
+| 1. Page Loading | 11 | Dashboard, About, Settings, Projects, AI, 3D Viewer, Visualization, MSA, AlphaFold, Teams, API |
+| 2. Authentication | 4 | Register (unique user), Login, Logout, Profile |
+| 3. Example Projects | 4 | List & view all 3 example projects (Lysozyme, Hemoglobin, GFP) |
+| 4. Proteins & Analysis | 4 | Protein listing, detail view, 3D viewer, analysis page |
+| 14. 3D Viewer & Analysis | 8 | Deep tests: Lysozyme, Hemoglobin, GFP analysis + 3D viewer + NGL canvas render check |
+| 5. Hemoglobin | 3 | Project details, design/mutations, experiments |
+| 6. GFP | 3 | Project details, simulation, data export |
+| 7. Project CRUD | 2 | Create new project, edit project |
+| 8. Teams | 2 | Create team, list teams |
+| 9. Settings | 2 | Save AI settings, verify persistence |
+| 10. Dark Mode & Sidebar | 3 | Enable dark mode, switch back to light, sidebar collapse/expand toggle |
+| 11. Error Handling | 2 | 404 page, non-existent project |
+| 12. API | 1 | Health endpoint |
+| 13. Additional Pages | 2 | MSA Viewer, AlphaFold |
+| 15. Upload Tests | 4 | Upload single PDB, batch upload 3 PDBs, upload FASTA, verify uploaded project |
+
+**Test credentials:** email=`test@test.com`, username=`test`, password=`123123`
+
+The test suite:
+- Starts a Flask server automatically (port 5111)
+- Tests all example project workflows end-to-end
 - Monitors CPU, RAM, and GPU (via nvidia-smi) every 1 second during execution
-- Generates reports in `test_results/`
+- Generates Markdown and HTML reports with Plotly resource graphs in `tests/results/`
+
+**Prerequisites:**
+```batch
+pip install playwright psutil
+python -m playwright install chromium
+```
 
 ---
 
@@ -255,7 +287,7 @@ flask list-routes      # Display all registered URL routes
 - **Jinja2** — Template engine
 - **TailwindCSS** — Utility-first CSS framework
 - **NGL Viewer** — WebGL molecular viewer
-- **Plotly.js** — Interactive data visualisation
+- **Plotly.js** — Interactive data visualization
 
 ### AI/ML
 - **OpenAI Python SDK** — DeepSeek API integration
@@ -300,7 +332,7 @@ flask list-routes      # Display all registered URL routes
 - [ ] Advanced AI workflows with LangChain
 - [ ] Real-time simulation monitoring (WebSocket)
 - [ ] Protein-ligand docking
-- [ ] Molecular dynamics trajectory viewer
+- [ ] molecular dynamics trajectory viewer
 - [ ] Collaborative editing
 - [ ] API tokens for programmatic access
 - [ ] CI/CD pipeline (GitHub Actions)

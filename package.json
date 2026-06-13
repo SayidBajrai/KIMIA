@@ -1,12 +1,12 @@
 {
-  "name": "molecular",
+  "name": "kimia",
   "version": "0.1.0",
   "private": true,
   "description": "AI-Powered Protein Research Platform — TailwindCSS assets",
   "scripts": {
-    "tailwind:build": "tailwindcss -i ./molecular/app/static/css/input.css -o ./molecular/app/static/css/output.css --minify",
-    "tailwind:watch": "tailwindcss -i ./molecular/app/static/css/input.css -o ./molecular/app/static/css/output.css --watch",
-    "tailwind:dev": "tailwindcss -i ./molecular/app/static/css/input.css -o ./molecular/app/static/css/output.css"
+    "tailwind:build": "tailwindcss -i ./kimia/app/static/css/input.css -o ./kimia/app/static/css/output.css --minify",
+    "tailwind:watch": "tailwindcss -i ./kimia/app/static/css/input.css -o ./kimia/app/static/css/output.css --watch",
+    "tailwind:dev": "tailwindcss -i ./kimia/app/static/css/input.css -o ./kimia/app/static/css/output.css"
   },
   "devDependencies": {
     "@tailwindcss/forms": "^0.5.7",

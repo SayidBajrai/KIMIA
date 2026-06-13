@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KIMIA E2E Test Report — 2026-06-13 16:15:13</title>
+
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+
+<style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+       background: #f5f7fa; color: #1a1a2e; padding: 2rem; }
+
+h1 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+
+h2 { font-size: 1.3rem; margin: 1.5rem 0 0.75rem; border-bottom: 2px solid #e0e0e0;
+
+       padding-bottom: 0.3rem; }
+
+.subtitle { color: #666; margin-bottom: 1.5rem; }
+
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+
+                 gap: 1rem; margin-bottom: 1.5rem; }
+
+.summary-card { background: #fff; border-radius: 10px; padding: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+.summary-card .label { font-size: 0.75rem; text-transform: uppercase; color: #888; }
+
+.summary-card .value { font-size: 1.5rem; font-weight: 700; margin-top: 0.2rem; }
+
+.summary-card.pass { border-left: 4px solid #22c55e; }
+
+.summary-card.fail { border-left: 4px solid #ef4444; }
+
+.summary-card.warn { border-left: 4px solid #f59e0b; }
+
+.chart-container { background: #fff; border-radius: 10px; padding: 1rem;
+
+                    margin-bottom: 1.5rem; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px;
+
+         overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+th { background: #1a1a2e; color: #fff; padding: 0.6rem 1rem; text-align: left; font-size: 0.85rem; }
+
+td { padding: 0.5rem 1rem; border-bottom: 1px solid #e8e8e8; font-size: 0.9rem; }
+
+tr:last-child td { border-bottom: none; }
+
+.status-pass { color: #22c55e; font-weight: 600; }
+
+.status-fail { color: #ef4444; font-weight: 600; }
+
+.status-error { color: #ef4444; font-weight: 600; }
+
+.footer { margin-top: 2rem; font-size: 0.8rem; color: #999; text-align: center; }
+
+</style>
+
+</head>
+
+<body>
+
+
+
+
+
+<h1>&#x1f52c; KIMIA E2E Test Report</h1>
+
+<p class="subtitle">2026-06-13 16:15:13 &middot; 52/54 tests passed</p>
+
+
+
+<div class="summary-grid">
+
+  <div class="summary-card pass"><div class="label">Passed</div><div class="value">52</div></div>
+
+  <div class="summary-card fail"><div class="label">Failed</div><div class="value">2</div></div>
+
+  <div class="summary-card warn"><div class="label">Duration</div><div class="value">23.7s</div></div>
+
+  <div class="summary-card pass"><div class="label">Groups</div><div class="value">13/15</div></div>
+
+</div>
+
+
+
+<div class="chart-container" id="resourceChart"></div>
+
+
+
+<div class="chart-container">
+
+<h2>&#x1f4bb; PC Specifications</h2>
+
+<table>
+
+<thead><tr><th>Component</th><th>Detail</th></tr></thead>
+
+<tbody>
+
+<tr><td><strong>Hostname</strong></td><td>SL4-S</td></tr>
+
+<tr><td><strong>Operating System</strong></td><td>Windows 11 (10.0.26200)</td></tr>
+
+<tr><td><strong>Python Version</strong></td><td>3.12.7</td></tr>
+
+<tr><td><strong>CPU</strong></td><td>11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz</td></tr>
+
+<tr><td><strong>Physical Cores</strong></td><td>4</td></tr>
+
+<tr><td><strong>Logical Cores</strong></td><td>8</td></tr>
+
+<tr><td><strong>Max CPU Frequency</strong></td><td>2995.0 MHz</td></tr>
+
+<tr><td><strong>RAM (Total)</strong></td><td>31.8 GB</td></tr>
+
+<tr><td><strong>Disk (Total)</strong></td><td>N/A GB</td></tr>
+
+<tr><td><strong>Disk (Free)</strong></td><td>N/A GB</td></tr>
+
+<tr><td><strong>GPU</strong></td><td>N/A</td></tr>
+
+</tbody>
+
+</table>
+
+</div><div class="chart-container">
+
+<h2>&#x1f4ca; Resource Usage Summary</h2>
+
+<table>
+
+<thead><tr><th>Metric</th><th>Avg</th><th>Max</th><th>Min</th></tr></thead>
+
+<tbody>
+
+<tr><td><strong>CPU %</strong></td><td>26.7%</td><td>53.8%</td><td>0.0%</td></tr>
+
+<tr><td><strong>RAM %</strong></td><td>45.6%</td><td>46.0%</td><td>44.4%</td></tr>
+
+<tr><td><strong>RAM Used</strong></td><td>14.5 GB</td><td>14.6 GB</td><td>14.2 GB</td></tr>
+
+<tr><td><strong>GPU %</strong></td><td>N/A%</td><td>N/A%</td><td>N/A%</td></tr>
+
+<tr><td><strong>Samples</strong></td><td colspan="3">24 readings over 24.3s</td></tr>
+
+</tbody>
+
+</table>
+
+</div>
+<h2>&#x1f4cb; Test Results</h2>
+
+<table>
+
+<thead><tr><th>#</th><th>Group</th><th>Test</th><th>Status</th><th>Time (s)</th><th>Error</th></tr></thead>
+
+<tbody>
+
+<tr><td>1</td><td>1. Page Loading</td><td>Dashboard loads</td><td class='status-pass'>PASS</td><td>0.3</td><td></td></tr>
+<tr><td>2</td><td>1. Page Loading</td><td>About page loads</td><td class='status-pass'>PASS</td><td>0.07</td><td></td></tr>
+<tr><td>3</td><td>1. Page Loading</td><td>Settings page loads</td><td class='status-pass'>PASS</td><td>0.13</td><td></td></tr>
+<tr><td>4</td><td>1. Page Loading</td><td>Projects list loads</td><td class='status-pass'>PASS</td><td>0.2</td><td></td></tr>
+<tr><td>5</td><td>1. Page Loading</td><td>Projects new loads</td><td class='status-pass'>PASS</td><td>0.09</td><td></td></tr>
+<tr><td>6</td><td>1. Page Loading</td><td>AI Assistant loads</td><td class='status-pass'>PASS</td><td>0.11</td><td></td></tr>
+<tr><td>7</td><td>1. Page Loading</td><td>3D Viewer loads</td><td class='status-pass'>PASS</td><td>0.51</td><td></td></tr>
+<tr><td>8</td><td>1. Page Loading</td><td>Visualization loads</td><td class='status-pass'>PASS</td><td>1.97</td><td></td></tr>
+<tr><td>9</td><td>1. Page Loading</td><td>MSA Viewer loads</td><td class='status-pass'>PASS</td><td>0.06</td><td></td></tr>
+<tr><td>10</td><td>1. Page Loading</td><td>AlphaFold loads</td><td class='status-pass'>PASS</td><td>0.07</td><td></td></tr>
+<tr><td>11</td><td>1. Page Loading</td><td>Teams loads</td><td class='status-pass'>PASS</td><td>0.06</td><td></td></tr>
+<tr><td>12</td><td>2. Authentication</td><td>Register user</td><td class='status-pass'>PASS</td><td>1.0</td><td></td></tr>
+<tr><td>13</td><td>2. Authentication</td><td>Login user</td><td class='status-pass'>PASS</td><td>1.58</td><td></td></tr>
+<tr><td>14</td><td>2. Authentication</td><td>Logout user</td><td class='status-pass'>PASS</td><td>0.22</td><td></td></tr>
+<tr><td>15</td><td>2. Authentication</td><td>View profile</td><td class='status-pass'>PASS</td><td>0.07</td><td></td></tr>
+<tr><td>16</td><td>3. Example Projects</td><td>List example projects</td><td class='status-fail'>FAIL</td><td>0.13</td><td>No example projects found</td></tr>
+<tr><td>17</td><td>3. Example Projects</td><td>View Lysozyme project</td><td class='status-pass'>PASS</td><td>0.13</td><td></td></tr>
+<tr><td>18</td><td>3. Example Projects</td><td>View Hemoglobin project</td><td class='status-pass'>PASS</td><td>0.13</td><td></td></tr>
+<tr><td>19</td><td>3. Example Projects</td><td>View GFP project</td><td class='status-pass'>PASS</td><td>0.13</td><td></td></tr>
+<tr><td>20</td><td>4. Proteins & Analysis</td><td>Protein listing page</td><td class='status-pass'>PASS</td><td>0.27</td><td></td></tr>
+<tr><td>21</td><td>4. Proteins & Analysis</td><td>Protein detail view</td><td class='status-pass'>PASS</td><td>0.27</td><td></td></tr>
+<tr><td>22</td><td>4. Proteins & Analysis</td><td>3D viewer page</td><td class='status-pass'>PASS</td><td>0.3</td><td></td></tr>
+<tr><td>23</td><td>4. Proteins & Analysis</td><td>Analysis page</td><td class='status-pass'>PASS</td><td>0.31</td><td></td></tr>
+<tr><td>24</td><td>14. 3D Viewer & Analysis</td><td>Lysozyme analysis shows results</td><td class='status-pass'>PASS</td><td>0.61</td><td></td></tr>
+<tr><td>25</td><td>14. 3D Viewer & Analysis</td><td>Lysozyme 3D viewer page loads</td><td class='status-pass'>PASS</td><td>1.22</td><td></td></tr>
+<tr><td>26</td><td>14. 3D Viewer & Analysis</td><td>Lysozyme viewer API returns PDB</td><td class='status-pass'>PASS</td><td>0.61</td><td></td></tr>
+<tr><td>27</td><td>14. 3D Viewer & Analysis</td><td>Lysozyme NGL renders 3D structure</td><td class='status-pass'>PASS</td><td>1.17</td><td></td></tr>
+<tr><td>28</td><td>14. 3D Viewer & Analysis</td><td>Hemoglobin analysis shows results</td><td class='status-pass'>PASS</td><td>0.61</td><td></td></tr>
+<tr><td>29</td><td>14. 3D Viewer & Analysis</td><td>Hemoglobin 3D viewer page loads</td><td class='status-pass'>PASS</td><td>1.34</td><td></td></tr>
+<tr><td>30</td><td>14. 3D Viewer & Analysis</td><td>GFP analysis shows results</td><td class='status-pass'>PASS</td><td>0.63</td><td></td></tr>
+<tr><td>31</td><td>14. 3D Viewer & Analysis</td><td>GFP 3D viewer page loads</td><td class='status-pass'>PASS</td><td>1.2</td><td></td></tr>
+<tr><td>32</td><td>5. Hemoglobin</td><td>Hemoglobin project details</td><td class='status-pass'>PASS</td><td>0.14</td><td></td></tr>
+<tr><td>33</td><td>5. Hemoglobin</td><td>Hemoglobin design/mutations</td><td class='status-pass'>PASS</td><td>0.31</td><td></td></tr>
+<tr><td>34</td><td>5. Hemoglobin</td><td>Hemoglobin experiments</td><td class='status-pass'>PASS</td><td>0.22</td><td></td></tr>
+<tr><td>35</td><td>6. GFP</td><td>GFP project details</td><td class='status-pass'>PASS</td><td>0.11</td><td></td></tr>
+<tr><td>36</td><td>6. GFP</td><td>GFP simulation</td><td class='status-pass'>PASS</td><td>0.29</td><td></td></tr>
+<tr><td>37</td><td>6. GFP</td><td>GFP data export</td><td class='status-pass'>PASS</td><td>0.13</td><td></td></tr>
+<tr><td>38</td><td>7. Project CRUD</td><td>Create new project</td><td class='status-pass'>PASS</td><td>0.35</td><td></td></tr>
+<tr><td>39</td><td>7. Project CRUD</td><td>Edit project</td><td class='status-pass'>PASS</td><td>0.32</td><td></td></tr>
+<tr><td>40</td><td>8. Teams</td><td>Create team</td><td class='status-pass'>PASS</td><td>0.18</td><td></td></tr>
+<tr><td>41</td><td>8. Teams</td><td>List teams</td><td class='status-pass'>PASS</td><td>0.06</td><td></td></tr>
+<tr><td>42</td><td>9. Settings</td><td>Save AI settings</td><td class='status-fail'>FAIL</td><td>0.33</td><td></td></tr>
+<tr><td>43</td><td>9. Settings</td><td>Verify persistence</td><td class='status-pass'>PASS</td><td>0.19</td><td></td></tr>
+<tr><td>44</td><td>10. Dark Mode</td><td>Enable dark mode</td><td class='status-pass'>PASS</td><td>0.25</td><td></td></tr>
+<tr><td>45</td><td>10. Dark Mode</td><td>Switch back to light</td><td class='status-pass'>PASS</td><td>0.28</td><td></td></tr>
+<tr><td>46</td><td>11. Error Handling</td><td>404 page</td><td class='status-pass'>PASS</td><td>0.07</td><td></td></tr>
+<tr><td>47</td><td>11. Error Handling</td><td>Non-existent project</td><td class='status-pass'>PASS</td><td>0.25</td><td></td></tr>
+<tr><td>48</td><td>12. API</td><td>Health endpoint</td><td class='status-pass'>PASS</td><td>0.05</td><td></td></tr>
+<tr><td>49</td><td>13. Additional Pages</td><td>MSA Viewer page</td><td class='status-pass'>PASS</td><td>0.2</td><td></td></tr>
+<tr><td>50</td><td>13. Additional Pages</td><td>AlphaFold page</td><td class='status-pass'>PASS</td><td>0.22</td><td></td></tr>
+<tr><td>51</td><td>15. Upload Tests</td><td>Upload single PDB file</td><td class='status-pass'>PASS</td><td>1.38</td><td></td></tr>
+<tr><td>52</td><td>15. Upload Tests</td><td>Upload batch PDB files</td><td class='status-pass'>PASS</td><td>0.77</td><td></td></tr>
+<tr><td>53</td><td>15. Upload Tests</td><td>Upload FASTA file</td><td class='status-pass'>PASS</td><td>1.31</td><td></td></tr>
+<tr><td>54</td><td>15. Upload Tests</td><td>Verify uploaded protein page</td><td class='status-pass'>PASS</td><td>0.78</td><td></td></tr>
+
+</tbody>
+
+</table>
+
+
+
+<div class="footer">
+
+Generated by KIMIA E2E Test Suite &middot; <a href="test_case_20260613_161512.md">Markdown Report</a>
+
+</div>
+
+
+
+<script>
+
+var data = [{"x": [0.0, 1.011394739151001, 2.028015613555908, 3.052461624145508, 4.055364608764648, 5.065326929092407, 6.079183101654053, 7.087675094604492, 8.094659090042114, 9.109093427658081, 10.124938249588013, 11.13874101638794, 12.158720016479492, 13.168152332305908, 14.176525592803955, 15.193791389465332, 16.211291313171387, 17.229870080947876, 18.25007200241089, 19.257699012756348, 20.284411668777466, 21.301507234573364, 22.314169883728027, 23.3358633518219, 24.34611749649048], "y": [0.0, 27.2, 53.8, 25.5, 21.5, 21.2, 20.3, 15.4, 27.4, 32.6, 29.3, 31.0, 18.2, 30.2, 31.9, 43.0, 24.8, 49.1, 30.8, 28.0, 29.8, 20.0, 18.4, 17.6, 19.5], "type": "scatter", "mode": "lines", "name": "CPU %", "line": {"color": "#3b82f6"}}, {"x": [0.0, 1.011394739151001, 2.028015613555908, 3.052461624145508, 4.055364608764648, 5.065326929092407, 6.079183101654053, 7.087675094604492, 8.094659090042114, 9.109093427658081, 10.124938249588013, 11.13874101638794, 12.158720016479492, 13.168152332305908, 14.176525592803955, 15.193791389465332, 16.211291313171387, 17.229870080947876, 18.25007200241089, 19.257699012756348, 20.284411668777466, 21.301507234573364, 22.314169883728027, 23.3358633518219, 24.34611749649048], "y": [44.4, 44.9, 45.2, 45.4, 45.4, 45.5, 45.5, 45.5, 45.5, 45.7, 45.6, 45.6, 45.6, 45.6, 45.8, 45.7, 45.9, 45.8, 45.8, 45.9, 45.9, 45.9, 45.9, 45.9, 46.0], "type": "scatter", "mode": "lines", "name": "RAM %", "line": {"color": "#22c55e"}}];
+
+if (data && data.length) {
+
+    Plotly.newPlot('resourceChart', data, {
+
+        title: 'Resource Utilisation Over Time',
+
+        hovermode: 'x unified',
+
+        legend: { orientation: 'h', y: -0.2 },
+
+        margin: { t: 40, r: 20, b: 50, l: 60 },
+
+        paper_bgcolor: '#fff',
+
+        plot_bgcolor: '#fff',
+
+        font: { family: '-apple-system, BlinkMacSystemFont, sans-serif' }
+
+    }, { responsive: true });
+
+}
+
+</script>
+
+</body>
+
+</html>

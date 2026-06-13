@@ -66,9 +66,9 @@ pyinstaller ^
     --name "%APP_NAME%" ^
     --onedir ^
     --windowed ^
-    --add-data "molecular/app/templates;molecular/app/templates" ^
-    --add-data "molecular/app/static;molecular/app/static" ^
-    --add-data "molecular;molecular" ^
+    --add-data "kimia/app/templates;kimia/app/templates" ^
+    --add-data "kimia/app/static;kimia/app/static" ^
+    --add-data "kimia;kimia" ^
     --hidden-import flask ^
     --hidden-import flask_sqlalchemy ^
     --hidden-import sqlalchemy ^

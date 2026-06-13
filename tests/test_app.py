@@ -7,9 +7,9 @@ and basic route rendering - all using JSON file storage.
 """
 
 import pytest
-from molecular import create_app
-from molecular.config import TestingConfig
-from molecular.app.services.storage_service import StorageService
+from kimia import create_app
+from kimia.config import TestingConfig
+from kimia.app.services.storage_service import StorageService
 
 
 @pytest.fixture()
@@ -52,7 +52,7 @@ class TestAppFactory:
         """The factory should return a Flask instance."""
         app = create_app(TestingConfig)
         assert app is not None
-        assert app.name == "molecular"
+        assert app.name == "kimia"
 
     def test_testing_config(self):
         """The TestingConfig should enable testing mode."""
