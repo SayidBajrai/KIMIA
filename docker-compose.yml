@@ -8,29 +8,9 @@ services:
     environment:
       - MOLECULAR_SECRET_KEY=${MOLECULAR_SECRET_KEY:-change-me-in-production}
       - MOLECULAR_DEBUG=false
-      - MOLECULAR_DATABASE_URI=postgresql://kimia:kimia@db:5432/kimia
     volumes:
       - kimia_data:/app/instance
-    depends_on:
-      db:
-        condition: service_healthy
-    restart: unless-stopped
-
-  db:
-    image: postgres:16-alpine
-    environment:
-      - POSTGRES_USER=kimia
-      - POSTGRES_PASSWORD=kimia
-      - POSTGRES_DB=kimia
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U kimia"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
     restart: unless-stopped
 
 volumes:
   kimia_data:
-  postgres_data:

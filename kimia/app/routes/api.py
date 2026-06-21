@@ -18,6 +18,20 @@ from ..services import ExperimentService, ProjectService, ProteinService
 api_bp = Blueprint("api", __name__)
 
 
+def _as_dict(obj):
+    """Coerce a service result (dict or model object) to a plain dict.
+
+    Services back onto JSON storage and may return either raw dicts or
+    lightweight model objects that expose ``to_dict()``. This normalises
+    both so the API layer never has to care which it received.
+    """
+    if obj is None:
+        return None
+    if isinstance(obj, dict):
+        return obj
+    return obj.to_dict()
+
+
 # ---- Health check ---------------------------------------------------------
 
 
@@ -36,7 +50,7 @@ def api_list_projects():
     pagination = ProjectService.list_active(page=1, per_page=100)
     return jsonify(
         {
-            "data": [p.to_dict() for p in pagination.items],
+            "data": [_as_dict(p) for p in pagination.items],
             "total": pagination.total,
         }
     )
@@ -48,7 +62,7 @@ def api_get_project(project_id: str):
     project = ProjectService.get_by_id(project_id)
     if not project:
         return jsonify({"error": "Not found"}), 404
-    return jsonify(project.to_dict())
+    return jsonify(_as_dict(project))
 
 
 # ---- Proteins --------------------------------------------------------------
@@ -60,7 +74,7 @@ def api_list_proteins(project_id: str):
     pagination = ProteinService.list_by_project(project_id)
     return jsonify(
         {
-            "data": [p.to_dict() for p in pagination.items],
+            "data": [_as_dict(p) for p in pagination.items],
             "total": pagination.total,
         }
     )
@@ -72,7 +86,7 @@ def api_get_protein(protein_id: str):
     protein = ProteinService.get_by_id(protein_id)
     if not protein:
         return jsonify({"error": "Not found"}), 404
-    return jsonify(protein.to_dict())
+    return jsonify(_as_dict(protein))
 
 
 # ---- Experiments -----------------------------------------------------------
@@ -84,7 +98,7 @@ def api_list_experiments(project_id: str):
     pagination = ExperimentService.list_by_project(project_id)
     return jsonify(
         {
-            "data": [e.to_dict() for e in pagination.items],
+            "data": [_as_dict(e) for e in pagination.items],
             "total": pagination.total,
         }
     )
@@ -96,7 +110,7 @@ def api_get_experiment(experiment_id: str):
     experiment = ExperimentService.get_by_id(experiment_id)
     if not experiment:
         return jsonify({"error": "Not found"}), 404
-    return jsonify(experiment.to_dict())
+    return jsonify(_as_dict(experiment))
 
 
 @api_bp.route("/experiments/<experiment_id>/results")
@@ -105,5 +119,5 @@ def api_get_experiment_results(experiment_id: str):
     experiment = ExperimentService.get_by_id(experiment_id)
     if not experiment:
         return jsonify({"error": "Not found"}), 404
-    results = experiment.results or {}
+    results = _as_dict(experiment).get("results") or {}
     return jsonify(results)

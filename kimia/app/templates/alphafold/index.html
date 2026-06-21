@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}AlphaFold — Molecular{% endblock %}
+{% block title %}AlphaFold — KIMIA{% endblock %}
 {% block page_title %}AlphaFold Structure Prediction{% endblock %}
 {% block content %}
 <div class="max-w-2xl mx-auto"><div class="card p-6"><p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Submit a protein sequence for structure prediction using AlphaFold. This is a placeholder — install AlphaFold to run predictions.</p><form method="POST" action="{{ url_for('alphafold.predict') }}" class="space-y-4"><div><label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Protein Sequence</label><textarea name="sequence" rows="6" class="input-field font-mono text-sm" placeholder="MVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTFSYGVQCFSRYPDHMKRHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK">{{ sequence if sequence else '' }}</textarea></div><button type="submit" class="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">Predict Structure</button></form></div></div>

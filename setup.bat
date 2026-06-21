@@ -1,6 +1,6 @@
 @echo off
 REM ===========================================================================
-REM Molecular � Setup Script (Windows)
+REM KIMIA - Setup Script (Windows)
 REM ===========================================================================
 REM Creates a virtual environment, installs dependencies, creates the
 REM instance/data directory, and sets up TailwindCSS.
@@ -8,11 +8,11 @@ REM ===========================================================================
 
 setlocal enabledelayedexpansion
 
-title Molecular Setup
+title KIMIA Setup
 
 echo.
 echo ==========================================================================
-echo  Molecular � AI-Powered Protein Research Platform
+echo  KIMIA - AI-Powered Chemistry Research Platform
 echo  Setup Script
 echo ==========================================================================
 echo.
@@ -60,11 +60,11 @@ echo [4/7] Installing TailwindCSS dependencies...
 where npm >nul 2>nul
 if !errorlevel! equ 0 (
     cd /d "%APP_DIR%"
-    npm install --no-audit --no-fund >nul 2>&1
+    call npm install --no-audit --no-fund >nul 2>&1
     if exist "node_modules" (
         echo   [OK]
         echo [4b/7] Building TailwindCSS stylesheet...
-        npm run tailwind:dev >nul 2>&1
+        call npm run tailwind:dev >nul 2>&1
         if exist "%APP_DIR%kimia\app\static\css\output.css" (
             echo   [OK]
         ) else (
@@ -87,7 +87,16 @@ if !errorlevel! equ 0 (
 echo [5/7] Creating instance/data directories...
 if not exist "%APP_DIR%instance" mkdir "%APP_DIR%instance"
 if not exist "%APP_DIR%instance\data" mkdir "%APP_DIR%instance\data"
-echo   [OK]
+if not exist "%APP_DIR%instance\settings.json" (
+    if exist "%APP_DIR%settings.json.example" (
+        copy /y "%APP_DIR%settings.json.example" "%APP_DIR%instance\settings.json" >nul
+        echo   [OK] Created instance\settings.json from settings.json.example
+    ) else (
+        echo   [OK]
+    )
+) else (
+    echo   [OK]
+)
 
 :: --- Step 6: Load example showcase projects ---------------------------------
 echo [6/7] Loading example projects...

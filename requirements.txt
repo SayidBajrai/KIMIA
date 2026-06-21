@@ -1,5 +1,5 @@
 # =============================================================================
-# Molecular — AI-Powered Protein Research Platform
+# KIMIA - AI-Powered Chemistry Research Platform
 # =============================================================================
 # Core
 Flask==3.1.*
@@ -18,11 +18,14 @@ scipy==1.14.*
 matplotlib==3.9.*
 plotly==5.24.*
 
+# Cheminformatics
+rdkit==2026.3.*
+
 # AI
 openai==1.68.*
 httpx==0.28.*
 
-# Simulation (optional — uncomment when connecting simulators)
+# Simulation (optional ï¿½ uncomment when connecting simulators)
 # openmm==8.2.*
 # pdbfixer==1.10
 
@@ -32,9 +35,6 @@ pyinstaller==6.11.*
 # Development
 pytest==8.3.*
 pytest-cov==6.0.*
-
-# Auth
-Flask-Login==0.6.*
 
 # Production
 gunicorn==23.0.*

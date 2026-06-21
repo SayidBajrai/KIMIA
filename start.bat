@@ -39,7 +39,7 @@ set MOLECULAR_DEBUG=true
 :: --- Launch server ----------------------------------------------------------
 echo [OK] Starting Flask development server...
 echo.
-echo      http://127.0.0.1:5111/
+echo      http://127.0.0.1:5000/  (port from instance\settings.json)
 echo.
 echo      Press Ctrl+C to stop.
 echo.

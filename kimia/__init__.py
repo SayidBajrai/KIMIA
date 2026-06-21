@@ -15,7 +15,6 @@ from dotenv import load_dotenv
 from flask import Flask
 
 from .config import Config
-from .database import init_db
 
 
 def create_app(config_class: type[Any] | None = None) -> Flask:
@@ -51,12 +50,15 @@ def create_app(config_class: type[Any] | None = None) -> Flask:
     # Ensure the instance folder exists
     os.makedirs(app.instance_path, exist_ok=True)
 
-    # --- Initialize extensions ---------------------------------------------
-    init_db(app)
-
-    # --- Initialize Flask-Login -------------------------------------------
-    from .app.routes.auth_routes import login_manager
-    login_manager.init_app(app)
+    # --- Load domain models ------------------------------------------------
+    with app.app_context():
+        from .app.models import (  # noqa: F401
+            Compound,
+            Experiment,
+            Project,
+            Protein,
+            Team,
+        )
 
     # --- Register blueprints -----------------------------------------------
     from .app.routes.main import main_bp
@@ -68,7 +70,6 @@ def create_app(config_class: type[Any] | None = None) -> Flask:
     from .app.routes.design_routes import design_bp
     from .app.routes.viewer_routes import viewer_bp
     from .app.routes.simulation_routes import simulation_bp
-    from .app.routes.auth_routes import auth_bp
     from .app.routes.export_routes import export_bp
     from .app.routes.batch_routes import batch_bp
     from .app.routes.visualization_routes import viz_bp
@@ -76,6 +77,7 @@ def create_app(config_class: type[Any] | None = None) -> Flask:
     from .app.routes.experiment_routes import experiment_bp
     from .app.routes.alphafold_routes import alphafold_bp
     from .app.routes.msa_routes import msa_bp
+    from .app.routes.chemistry_routes import chemistry_bp
 
     app.register_blueprint(main_bp)
     app.register_blueprint(projects_bp, url_prefix="/projects")
@@ -86,7 +88,6 @@ def create_app(config_class: type[Any] | None = None) -> Flask:
     app.register_blueprint(design_bp)
     app.register_blueprint(viewer_bp)
     app.register_blueprint(simulation_bp)
-    app.register_blueprint(auth_bp)
     app.register_blueprint(export_bp)
     app.register_blueprint(batch_bp)
     app.register_blueprint(viz_bp)
@@ -94,6 +95,7 @@ def create_app(config_class: type[Any] | None = None) -> Flask:
     app.register_blueprint(experiment_bp)
     app.register_blueprint(alphafold_bp)
     app.register_blueprint(msa_bp)
+    app.register_blueprint(chemistry_bp)
 
     # --- Register CLI commands ---------------------------------------------
     from .cli import register_commands
@@ -106,10 +108,22 @@ def create_app(config_class: type[Any] | None = None) -> Flask:
     # --- Inject context processors -----------------------------------------
     @app.context_processor
     def inject_globals() -> dict[str, Any]:
-        from flask_login import current_user
+        ai_model = "assistant"
+        ai_configured = False
+        try:
+            from .app.services.settings_service import SettingsService
+
+            settings = SettingsService.load(app)
+            ai_model = settings.get("ai_model") or "assistant"
+            ai_configured = bool(settings.get("ai_api_key"))
+        except Exception:
+            pass
         return {
-            "app_name": "kimia",
+            "app_name": "KIMIA",
+            "app_tagline": "AI-Powered Chemistry Research Platform",
             "app_version": Config.VERSION,
+            "ai_model": ai_model,
+            "ai_configured": ai_configured,
         }
 
     # --- Register Jinja2 filters -------------------------------------------

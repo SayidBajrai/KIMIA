@@ -49,13 +49,6 @@
   }
 
 
-  /* ---- Sidebar collapsed state ---- */
-  #sidebar.collapsed { width: 4rem !important; }
-  #sidebar.collapsed .sidebar-link { justify-content: center; gap: 0; padding: 0.5rem; }
-  #sidebar.collapsed .sidebar-link span { display: none; }
-  #sidebar.collapsed .brand-text { display: none; }
-  #sidebar.collapsed .sidebar-link svg { width: 1.25rem; height: 1.25rem; }
-  #sidebar.collapsed .sidebar-toggle svg { transform: rotate(180deg); }
   /* ---- Form inputs ------------------------------------------- */
   .input-field {
     @apply block w-full rounded-lg border border-gray-200 dark:border-gray-700
@@ -139,4 +132,44 @@
 
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-gray-300 dark:bg-gray-600;
+}
+
+/* ---- Sidebar collapsed state --------------------------------- */
+/* Unlayered so these beat Tailwind utility classes (e.g. dark:inline on theme labels). */
+#sidebar.collapsed {
+  width: 4rem !important;
+}
+
+#sidebar.collapsed > div:first-child {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+#sidebar.collapsed .sidebar-link {
+  justify-content: center;
+  gap: 0;
+  padding: 0.5rem;
+}
+
+#sidebar.collapsed .sidebar-link > span:not(.theme-toggle-icon),
+#sidebar.collapsed .brand-text,
+#sidebar.collapsed .sidebar-section-label {
+  display: none !important;
+}
+
+#sidebar.collapsed .sidebar-link svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+#sidebar.collapsed .sidebar-toggle svg {
+  transform: rotate(180deg);
+}
+
+#sidebar.collapsed #theme-toggle .theme-toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

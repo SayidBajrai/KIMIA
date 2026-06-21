@@ -1,5 +1,5 @@
 /**
- * Molecular — Main Application Script
+ * KIMIA — Main Application Script
  * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  *
  * Lightweight vanilla JS behaviours: flash dismissal, sidebar state,
@@ -29,7 +29,7 @@
   document.addEventListener("keydown", function (e) {
     if ((e.metaKey || e.ctrlKey) && e.key === "k") {
       e.preventDefault();
-      console.log("[Molecular] Cmd+K / Ctrl+K pressed — search placeholder.");
+      console.log("[KIMIA] Cmd+K / Ctrl+K pressed — search placeholder.");
       // Future: open a command palette / search modal
     }
   });

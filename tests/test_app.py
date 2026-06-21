@@ -9,6 +9,7 @@ and basic route rendering - all using JSON file storage.
 import pytest
 from kimia import create_app
 from kimia.config import TestingConfig
+from kimia.app.services.settings_service import SettingsService
 from kimia.app.services.storage_service import StorageService
 
 
@@ -64,6 +65,15 @@ class TestAppFactory:
         """Key configuration values should be set."""
         app = create_app(TestingConfig)
         assert app.config["SECRET_KEY"] is not None
+
+
+# ---- Settings Service tests ------------------------------------------------
+
+
+class TestSettingsService:
+    def test_get_port_default(self, app):
+        with app.app_context():
+            assert SettingsService.get_port(app) == 5000
 
 
 # ---- Storage Service tests -------------------------------------------------
@@ -125,7 +135,7 @@ class TestRoutes:
         """The dashboard should return 200."""
         resp = client.get("/")
         assert resp.status_code == 200
-        assert b"Molecular" in resp.data
+        assert b"KIMIA" in resp.data
 
     def test_about(self, client):
         """The about page should return 200."""

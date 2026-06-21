@@ -9,14 +9,30 @@ and top-level UI routes.
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 
 from ..services import SettingsService
+from ..services.storage_service import StorageService
+from ..services.project_service import ProjectService
+from ..models import Experiment, Protein
 
 main_bp = Blueprint("main", __name__)
 
 
 @main_bp.route("/")
 def dashboard():
-    """Render the main dashboard page."""
-    return render_template("dashboard.html")
+    """Render the main dashboard with live stats and recent projects."""
+    active = ProjectService.list_active(page=1, per_page=5)
+    stats = {
+        "projects": active.total,
+        "proteins": StorageService.count(Protein.ENTITY_TYPE),
+        "experiments": StorageService.count(Experiment.ENTITY_TYPE),
+        "analyses": StorageService.count(
+            Experiment.ENTITY_TYPE, experiment_type="analysis"
+        ),
+    }
+    return render_template(
+        "dashboard.html",
+        stats=stats,
+        recent_projects=active.items,
+    )
 
 
 @main_bp.route("/about")

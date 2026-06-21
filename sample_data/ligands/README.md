@@ -1,8 +1,14 @@
 # Ligand Sample Files
 
-Placeholder directory for ligand structure files used in docking and binding studies.
+Small-molecule structure files (SDF) used by `load_examples.py` and docking demos.
 
-Download SDF or MOL2 files from [PubChem](https://pubchem.ncbi.nlm.nih.gov/) and place them here. Example ligands for the demo proteins:
+| File | Compound | PubChem CID |
+|------|----------|-------------|
+| `caffeine.sdf` | Caffeine | 2519 |
+| `aspirin.sdf` | Aspirin (acetylsalicylic acid) | 2244 |
+| `ibuprofen.sdf` | Ibuprofen | 3672 |
+
+Additional ligands for protein binding studies:
 
 | Ligand | PubChem CID | Relevant protein |
 |--------|-------------|------------------|

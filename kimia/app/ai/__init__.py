@@ -16,7 +16,17 @@ Concrete providers:
 * ``StubProvider``     - returns placeholder responses (useful for testing)
 """
 
-from .assistant import AIAssistant, create_provider_from_settings
+from .assistant import AIAssistant, StubProvider, create_provider_from_settings
 from .deepseek_provider import DeepSeekProvider
+from .tools import execute_tool, get_tool_schemas, is_action, undo_action
 
-__all__ = ["AIAssistant", "DeepSeekProvider", "create_provider_from_settings"]
+__all__ = [
+    "AIAssistant",
+    "StubProvider",
+    "DeepSeekProvider",
+    "create_provider_from_settings",
+    "get_tool_schemas",
+    "execute_tool",
+    "is_action",
+    "undo_action",
+]

@@ -3,7 +3,7 @@ REM ===========================================================================
 REM Molecular — E2E Test Runner (Windows)
 REM ===========================================================================
 REM Runs the comprehensive Playwright E2E test suite on example projects.
-REM Tests ALL features: auth, projects, proteins, 3D viewer, analysis,
+REM Tests ALL features: projects, proteins, 3D viewer, analysis,
 REM design/mutations, experiments, simulation, settings, teams, export, UI.
 REM ===========================================================================
 

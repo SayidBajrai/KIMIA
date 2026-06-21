@@ -7,7 +7,6 @@ Routes for experiment lifecycle management.
 
 import json
 from flask import Blueprint, flash, redirect, render_template, request, url_for
-from flask_login import login_required
 
 from ..services import ProjectService, ExperimentService
 
@@ -15,7 +14,6 @@ experiment_bp = Blueprint("experiments", __name__, url_prefix="/projects/<projec
 
 
 @experiment_bp.route("/")
-@login_required
 def list_experiments(project_id: str):
     project = ProjectService.get_by_id(project_id)
     if not project:
@@ -26,7 +24,6 @@ def list_experiments(project_id: str):
 
 
 @experiment_bp.route("/new", methods=["GET", "POST"])
-@login_required
 def create_experiment(project_id: str):
     project = ProjectService.get_by_id(project_id)
     if not project:
@@ -46,7 +43,6 @@ def create_experiment(project_id: str):
 
 
 @experiment_bp.route("/<experiment_id>")
-@login_required
 def view_experiment(project_id: str, experiment_id: str):
     project = ProjectService.get_by_id(project_id)
     experiment = ExperimentService.get_by_id(experiment_id)
@@ -57,7 +53,6 @@ def view_experiment(project_id: str, experiment_id: str):
 
 
 @experiment_bp.route("/<experiment_id>/run", methods=["POST"])
-@login_required
 def run_experiment(project_id: str, experiment_id: str):
     exp = ExperimentService.update_status(experiment_id, "running", progress=0.0)
     if not exp:
@@ -78,7 +73,6 @@ def run_experiment(project_id: str, experiment_id: str):
 
 
 @experiment_bp.route("/<experiment_id>/delete", methods=["POST"])
-@login_required
 def delete_experiment(project_id: str, experiment_id: str):
     if ExperimentService.delete(experiment_id):
         flash("Experiment deleted.", "info")

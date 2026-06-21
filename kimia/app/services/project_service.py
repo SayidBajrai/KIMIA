@@ -103,12 +103,22 @@ class ProjectService:
 
     @staticmethod
     def delete(project_id: str) -> bool:
-        """Permanently remove a project and all its related data."""
+        """Permanently remove a project and cascade-delete its related data.
+
+        Proteins and experiments belonging to the project are removed first
+        so that no orphaned records are left behind in storage.
+        """
+        for protein in StorageService.query(Protein.ENTITY_TYPE, project_id=project_id):
+            StorageService.delete(Protein.ENTITY_TYPE, protein["id"])
+        for experiment in StorageService.query(
+            Experiment.ENTITY_TYPE, project_id=project_id
+        ):
+            StorageService.delete(Experiment.ENTITY_TYPE, experiment["id"])
         return StorageService.delete(Project.ENTITY_TYPE, project_id)
 
 
 class _PaginatedResult:
-    """Simple pagination container duck-typing Flask-SQLAlchemy pagination."""
+    """Simple pagination container for list views."""
 
     def __init__(self, items, page, per_page, total, pages):
         self.items = items

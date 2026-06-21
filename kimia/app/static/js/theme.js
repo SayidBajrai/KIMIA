@@ -1,5 +1,5 @@
 /**
- * Molecular — Theme Manager
+ * KIMIA — Theme Manager
  * ~~~~~~~~~~~~~~~~~~~~~~~~~~
  *
  * Manages dark / light theme with localStorage persistence and OS

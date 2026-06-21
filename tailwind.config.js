@@ -1,8 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./molecular/app/templates/**/*.html",
-    "./molecular/app/static/js/**/*.js",
+    "./kimia/app/templates/**/*.html",
+    "./kimia/app/static/js/**/*.js",
   ],
   darkMode: "class",
   theme: {

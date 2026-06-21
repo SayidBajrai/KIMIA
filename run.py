@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """
-Molecular — AI-Powered Protein Research Platform
+KIMIA — AI-Powered Chemistry Research Platform
 
 Entry point for development server.
-Automatically initialises the database on first launch.
 
 Usage
 -----
@@ -12,21 +11,19 @@ Usage
 """
 
 import webbrowser
-from threading import Timer
 
 from kimia import create_app
+from kimia.app.services.settings_service import SettingsService
 
 app = create_app()
 
 
-def open_browser() -> None:
+def open_browser(port: int) -> None:
     """Automatically open the default browser to the dashboard."""
-    import webbrowser
-    webbrowser.open_new("http://127.0.0.1:5111/")
+    webbrowser.open_new(f"http://127.0.0.1:{port}/")
 
 
 if __name__ == "__main__":
-    # Open browser after a short delay so the server is ready.
-    from threading import Timer
-    # Timer(1.5, open_browser).start()
-    app.run(debug=True, host="0.0.0.0", port=5111)
+    port = SettingsService.get_port(app)
+    # Timer(1.5, lambda: open_browser(port)).start()
+    app.run(debug=True, host="0.0.0.0", port=port)

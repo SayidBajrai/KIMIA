@@ -4,8 +4,6 @@ Storage Service
 
 Generic JSON file-based persistence engine for the kimia platform.
 All data is stored as individual JSON files under ``instance/data/<entity_type>/<id>.json``.
-
-This replaces the SQLAlchemy ORM entirely.
 """
 
 from __future__ import annotations

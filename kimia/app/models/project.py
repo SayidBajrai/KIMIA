@@ -5,7 +5,7 @@ Project Model
 A *Project* is the top-level organisational unit in kimia.  Each
 project contains proteins, experiments, datasets and kimia files.
 
-This is a plain Python class (not a SQLAlchemy model). Data is persisted
+This is a plain Python class. Data is persisted
 via :class:`~kimia.app.services.storage_service.StorageService`.
 """
 

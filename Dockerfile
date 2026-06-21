@@ -14,9 +14,9 @@ RUN mkdir -p molecular/app/static/css && \
 FROM python:3.12-slim
 WORKDIR /app
 
-# Install system dependencies for PostgreSQL
+# Install build tools for Python packages with native extensions
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    gcc libpq-dev && \
+    gcc && \
     rm -rf /var/lib/apt/lists/*
 
 # Copy Python dependencies

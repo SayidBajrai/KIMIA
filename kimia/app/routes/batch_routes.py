@@ -7,7 +7,6 @@ Multi-file protein upload with drag-and-drop support.
 
 import os
 from flask import Blueprint, flash, redirect, render_template, request, url_for
-from flask_login import login_required
 
 from ..services import ProjectService, ProteinService
 from ..services.protein_parser import ProteinParser
@@ -16,7 +15,6 @@ batch_bp = Blueprint("batch", __name__, url_prefix="/projects/<project_id>/batch
 
 
 @batch_bp.route("/", methods=["GET", "POST"])
-@login_required
 def batch_upload(project_id: str):
     """Upload multiple kimia files at once."""
     project = ProjectService.get_by_id(project_id)

@@ -5,7 +5,7 @@ Protein Model
 Represents a single protein structure loaded from a PDB, mmCIF, FASTA,
 MOL2, or SDF file.  Each protein belongs to exactly one project.
 
-This is a plain Python class (not a SQLAlchemy model). Data is persisted
+This is a plain Python class. Data is persisted
 via :class:`~kimia.app.services.storage_service.StorageService`.
 """
 
