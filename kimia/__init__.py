@@ -110,12 +110,14 @@ def create_app(config_class: type[Any] | None = None) -> Flask:
     def inject_globals() -> dict[str, Any]:
         ai_model = "assistant"
         ai_configured = False
+        ui_theme = "dark"
         try:
             from .app.services.settings_service import SettingsService
 
             settings = SettingsService.load(app)
             ai_model = settings.get("ai_model") or "assistant"
             ai_configured = bool(settings.get("ai_api_key"))
+            ui_theme = SettingsService.get_theme(app)
         except Exception:
             pass
         return {
@@ -124,6 +126,7 @@ def create_app(config_class: type[Any] | None = None) -> Flask:
             "app_version": Config.VERSION,
             "ai_model": ai_model,
             "ai_configured": ai_configured,
+            "ui_theme": ui_theme,
         }
 
     # --- Register Jinja2 filters -------------------------------------------

@@ -15,9 +15,13 @@ from typing import Any
 from flask import Flask
 
 
+VALID_THEMES = frozenset({"dark", "light"})
+
 DEFAULT_SETTINGS: dict[str, Any] = {
     # ---- Server ------------------------------------------------------------
     "port": 5000,
+    # ---- Appearance --------------------------------------------------------
+    "theme": "dark",  # "dark" | "light"
     # ---- AI Provider -------------------------------------------------------
     "ai_provider": "deepseek",
     "ai_api_key": "",
@@ -121,6 +125,19 @@ class SettingsService:
         return SettingsService.load(app).get(
             "ai_system_prompt", DEFAULT_SETTINGS["ai_system_prompt"]
         )
+
+    @staticmethod
+    def get_theme(app: Flask) -> str:
+        """Return the UI theme (``dark`` or ``light``)."""
+        value = str(SettingsService.load(app).get("theme", DEFAULT_SETTINGS["theme"])).lower()
+        return value if value in VALID_THEMES else DEFAULT_SETTINGS["theme"]
+
+    @staticmethod
+    def set_theme(app: Flask, theme: str) -> str:
+        """Persist the UI theme and return the normalised value."""
+        normalised = theme.lower() if theme.lower() in VALID_THEMES else DEFAULT_SETTINGS["theme"]
+        SettingsService.save(app, {"theme": normalised})
+        return normalised
 
     @staticmethod
     def get_port(app: Flask) -> int:

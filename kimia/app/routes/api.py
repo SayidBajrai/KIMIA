@@ -121,3 +121,58 @@ def api_get_experiment_results(experiment_id: str):
         return jsonify({"error": "Not found"}), 404
     results = _as_dict(experiment).get("results") or {}
     return jsonify(results)
+
+
+# ---- Command palette search -----------------------------------------------
+
+
+@api_bp.route("/search")
+def api_search():
+    """Fuzzy search across projects, proteins, and experiments for ⌘K."""
+    q = (request.args.get("q") or "").strip().lower()
+    if len(q) < 2:
+        return jsonify({"results": []})
+
+    results: list[dict] = []
+
+    projects = ProjectService.list_active(page=1, per_page=50)
+    for project in projects.items:
+        pdata = _as_dict(project)
+        name = (pdata.get("name") or "").lower()
+        desc = (pdata.get("description") or "").lower()
+        if q in name or q in desc:
+            results.append({
+                "type": "project",
+                "title": pdata.get("name") or "Untitled project",
+                "subtitle": "Project · " + (pdata.get("description") or "workspace")[:60],
+                "url": f"/projects/{pdata.get('id')}",
+                "icon": "📁",
+            })
+
+        proteins = ProteinService.list_by_project(pdata.get("id"), per_page=30)
+        for protein in proteins.items:
+            pr = _as_dict(protein)
+            pname = (pr.get("name") or "").lower()
+            if q in pname:
+                results.append({
+                    "type": "protein",
+                    "title": pr.get("name") or "Protein",
+                    "subtitle": f"Protein · {pdata.get('name', 'project')}",
+                    "url": f"/projects/{pdata.get('id')}/proteins/{pr.get('id')}",
+                    "icon": "🧬",
+                })
+
+        experiments = ExperimentService.list_by_project(pdata.get("id"), per_page=20)
+        for exp in experiments.items:
+            er = _as_dict(exp)
+            ename = (er.get("name") or "").lower()
+            if q in ename:
+                results.append({
+                    "type": "experiment",
+                    "title": er.get("name") or "Experiment",
+                    "subtitle": f"Experiment · {er.get('experiment_type', 'run')}",
+                    "url": f"/projects/{pdata.get('id')}/experiments/{er.get('id')}",
+                    "icon": "📊",
+                })
+
+    return jsonify({"results": results[:20]})

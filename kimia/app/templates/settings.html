@@ -1,13 +1,13 @@
-﻿{% extends 'base.html' %}
+{% extends 'base.html' %}
 {% block title %}Settings — KIMIA{% endblock %}
 {% block page_title %}Settings{% endblock %}
 
 {% block content %}
-<div class="max-w-2xl space-y-6">
-  <!-- AI Configuration -->
-  <form method="POST" action="{{ url_for('main.settings') }}" class="card p-6 space-y-4">
-    <h3 class="text-base font-semibold text-gray-900 dark:text-white">AI Research Assistant</h3>
-    <p class="text-xs text-gray-500 dark:text-gray-400">Configure your AI provider. Your API key is stored locally and never sent to our servers.</p>
+<div class="max-w-2xl space-y-4">
+  <form method="POST" action="{{ url_for('main.settings') }}" class="ide-card">
+    <div class="ide-card-header"><span>AI Research Assistant</span></div>
+    <div class="ide-card-body space-y-4">
+    <p class="text-2xs" style="color: var(--ide-subtle)">Configure your AI provider. API keys are stored locally in instance/settings.json.</p>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div>
@@ -64,54 +64,41 @@
       <textarea name="ai_system_prompt" rows="3" class="input-field">{{ settings.ai_system_prompt }}</textarea>
     </div>
 
-    <div class="pt-2">
-      <button type="submit"
-        class="px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">
-        Save Settings
-      </button>
-      <a href="{{ url_for('ai.chat_page') }}"
-        class="ml-2 px-5 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-        Open AI Chat
-      </a>
+    <div class="pt-2 border-t space-y-3" style="border-color: var(--ide-border)">
+      <div>
+        <label class="block text-xs font-medium mb-1">Theme</label>
+        <p class="text-2xs mb-2" style="color: var(--ide-subtle)">Dark or light mode — saved to instance/settings.json</p>
+        <select name="theme" id="settings-theme-select" class="input-field">
+          <option value="dark" {{ 'selected' if settings.theme == 'dark' else '' }}>Dark</option>
+          <option value="light" {{ 'selected' if settings.theme == 'light' else '' }}>Light</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="pt-2 flex gap-2">
+      <button type="submit" class="btn-primary">Save settings</button>
+      <button type="button" class="btn-secondary" onclick="window.KimiaIDE && window.KimiaIDE.toggleAiPanel()">Open copilot</button>
+    </div>
     </div>
   </form>
 
-  <!-- Appearance -->
-  <div class="card p-6">
-    <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-4">Appearance</h3>
-    <div class="flex items-center justify-between">
-      <div>
-        <p class="text-sm font-medium text-gray-700 dark:text-gray-300">Theme</p>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Toggle between light and dark mode</p>
-      </div>
-      <button id="settings-theme-toggle"
-        class="px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-        <span class="dark:hidden">Switch to Dark Mode</span>
-        <span class="hidden dark:inline">Switch to Light Mode</span>
+  <div class="ide-card">
+    <div class="ide-card-header"><span>Quick appearance</span></div>
+    <div class="ide-card-body flex items-center justify-between">
+      <p class="text-2xs" style="color: var(--ide-subtle)">Toggle theme instantly (saved to settings.json)</p>
+      <button type="button" id="settings-theme-toggle" class="btn-secondary">
+        <span class="theme-toggle-label dark:hidden">Dark mode</span>
+        <span class="theme-toggle-label hidden dark:inline">Light mode</span>
       </button>
     </div>
   </div>
 
-  <!-- About -->
-  <div class="card p-6">
-    <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-4">About</h3>
-    <div class="space-y-2 text-sm">
-      <div class="flex justify-between">
-        <span class="text-gray-500 dark:text-gray-400">Application</span>
-        <span class="text-gray-900 dark:text-white font-medium">KIMIA</span>
-      </div>
-      <div class="flex justify-between">
-        <span class="text-gray-500 dark:text-gray-400">Version</span>
-        <span class="text-gray-900 dark:text-white font-medium">{{ app_version }}</span>
-      </div>
-      <div class="flex justify-between">
-        <span class="text-gray-500 dark:text-gray-400">Python</span>
-        <span class="text-gray-900 dark:text-white font-medium">3.12+</span>
-      </div>
-      <div class="flex justify-between">
-        <span class="text-gray-500 dark:text-gray-400">Storage</span>
-        <span class="text-gray-900 dark:text-white font-medium">JSON files</span>
-      </div>
+  <div class="ide-card">
+    <div class="ide-card-header"><span>About</span></div>
+    <div class="ide-card-body space-y-2 text-xs">
+      <div class="flex justify-between"><span style="color: var(--ide-subtle)">Application</span><span class="font-medium">KIMIA</span></div>
+      <div class="flex justify-between"><span style="color: var(--ide-subtle)">Version</span><span class="font-mono tabular-nums">{{ app_version }}</span></div>
+      <div class="flex justify-between"><span style="color: var(--ide-subtle)">Storage</span><span>JSON files</span></div>
     </div>
   </div>
 </div>
@@ -124,14 +111,10 @@ function toggleApiKey() {
   input.type = input.type === 'password' ? 'text' : 'password';
 }
 
-document.getElementById('settings-theme-toggle')?.addEventListener('click', function() {
-  var html = document.documentElement;
-  var isDark = html.classList.toggle('dark');
-  html.setAttribute('data-theme', isDark ? 'dark' : 'light');
-  localStorage.setItem('molecular-theme', isDark ? 'dark' : 'light');
-
-  var spans = this.querySelectorAll('span');
-  spans.forEach(function(s) { s.classList.toggle('dark:hidden'); s.classList.toggle('hidden'); });
+document.getElementById('settings-theme-select')?.addEventListener('change', function() {
+  var theme = this.value;
+  document.documentElement.classList.toggle('dark', theme === 'dark');
+  document.documentElement.setAttribute('data-theme', theme);
 });
 </script>
 {% endblock %}

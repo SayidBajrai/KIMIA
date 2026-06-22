@@ -57,6 +57,27 @@ class StubProvider(AIProvider):
             }
         ]
 
+    def stream(self, messages: list[dict], tools: list[dict] | None = None):
+        """Yield a single stub response for the streaming assistant."""
+        last = ""
+        for msg in reversed(messages):
+            if msg.get("role") == "user" and msg.get("content"):
+                last = str(msg["content"])
+                break
+        text = (
+            "AI is not configured. Add an API key in **Settings** to enable "
+            "streaming responses.\n\n"
+            f"_Received: {last[:120]}{'…' if len(last) > 120 else ''}_"
+        )
+        yield {"type": "content", "delta": text}
+        yield {
+            "type": "final",
+            "content": text,
+            "reasoning": "",
+            "tool_calls": [],
+            "finish_reason": "stop",
+        }
+
 
 def create_provider_from_settings(app: Flask) -> AIProvider:
     """Read user settings and return a configured AI provider.

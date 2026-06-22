@@ -1,0 +1,61 @@
+<!-- Right AI copilot panel — Cursor-style -->
+<aside id="ide-ai-panel" class="ide-ai-panel relative flex flex-col shrink-0 h-full animate-panel-in" data-collapsed="false" aria-label="AI assistant">
+
+  <div class="ide-ai-resize" id="ide-ai-resize" aria-hidden="true"></div>
+
+  <header class="flex items-center justify-between h-9 px-3 shrink-0 border-b" style="border-color: var(--ide-border)">
+    <div class="flex items-center gap-2 min-w-0">
+      <svg class="w-3.5 h-3.5 shrink-0" style="color: var(--ide-accent)" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+      <span class="text-xs font-semibold truncate">Copilot</span>
+      {% if ai_configured %}
+      <span class="text-2xs px-1.5 py-0.5 rounded font-mono" style="background: var(--ide-accent-muted); color: var(--ide-accent)">{{ ai_model }}</span>
+      {% endif %}
+    </div>
+    <div class="flex items-center gap-0.5">
+      <button type="button" id="ai-new-chat" class="btn-ghost" title="New chat" aria-label="New chat">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+      </button>
+      <button type="button" id="ai-close-panel" class="btn-ghost" title="Close panel" aria-label="Close AI panel">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="px-2 py-1.5 border-b shrink-0" style="border-color: var(--ide-border)">
+    <select id="ai-chat-select" class="input-field text-2xs py-1" aria-label="Chat history"></select>
+  </div>
+
+  <div id="ai-messages" class="flex-1 overflow-y-auto px-3 py-3 space-y-3" role="log" aria-live="polite">
+    <div class="text-xs leading-relaxed" style="color: var(--ide-muted)">
+      <p class="mb-2">I'm your research copilot. I can explain structures, suggest mutations, run analyses, and query your workspace.</p>
+      <p class="text-2xs" style="color: var(--ide-subtle)">Attach context from the current tab or ask anything below.</p>
+    </div>
+  </div>
+
+  <div id="ai-thinking-wrap" class="hidden px-3 pb-2">
+    <details class="text-2xs" style="color: var(--ide-subtle)">
+      <summary class="cursor-pointer hover:opacity-80 font-medium">Thoughts</summary>
+      <pre id="ai-thinking" class="ide-code-block mt-1 max-h-24 text-2xs whitespace-pre-wrap"></pre>
+    </details>
+  </div>
+
+  <footer class="shrink-0 p-3 border-t space-y-2" style="border-color: var(--ide-border)">
+    <div class="flex items-center gap-2">
+      <button type="button" id="ai-attach-context" class="btn-secondary text-2xs py-1 px-2" title="Attach current tab context">
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 01-6.364-6.364l10.94-10.94A3 3 0 1119.5 7.372L8.552 18.32m.009-.01l-.01.01"/></svg>
+        Context
+      </button>
+      <label class="flex items-center gap-1.5 text-2xs ml-auto" style="color: var(--ide-subtle)">
+        <input type="checkbox" id="ai-auto-run" class="rounded border-zinc-600 text-violet-500 focus:ring-violet-500/30" />
+        Auto-run
+      </label>
+    </div>
+    <div id="ai-context-chip" class="hidden text-2xs px-2 py-1 rounded font-mono truncate" style="background: var(--ide-accent-muted); color: var(--ide-accent)"></div>
+    <div class="flex gap-2 items-end">
+      <textarea id="ai-input" rows="2" class="ide-chat-input flex-1" placeholder="Ask about proteins, molecules, experiments…"></textarea>
+      <button type="button" id="ai-send" class="btn-primary shrink-0 self-end" aria-label="Send message">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
+      </button>
+    </div>
+  </footer>
+</aside>

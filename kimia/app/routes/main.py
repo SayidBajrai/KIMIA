@@ -6,7 +6,7 @@ Serves the dashboard landing page, settings page (with POST handler),
 and top-level UI routes.
 """
 
-from flask import Blueprint, flash, redirect, render_template, request, url_for
+from flask import Blueprint, flash, jsonify, redirect, render_template, request, url_for
 
 from ..services import SettingsService
 from ..services.storage_service import StorageService
@@ -47,6 +47,7 @@ def settings():
     from flask import current_app
 
     if request.method == "POST":
+        theme = request.form.get("theme", "dark")
         updates = {
             "ai_provider": request.form.get("ai_provider", "deepseek"),
             "ai_api_key": request.form.get("ai_api_key", ""),
@@ -57,8 +58,22 @@ def settings():
             "ai_system_prompt": request.form.get("ai_system_prompt", ""),
         }
         SettingsService.save(current_app._get_current_object(), updates)
+        SettingsService.set_theme(current_app._get_current_object(), theme)
         flash("Settings saved successfully.", "success")
         return redirect(url_for("main.settings"))
 
     settings_data = SettingsService.load(current_app._get_current_object())
     return render_template("settings.html", settings=settings_data)
+
+
+@main_bp.route("/api/theme", methods=["POST"])
+def set_theme_api():
+    """Persist dark/light theme to instance/settings.json."""
+    from flask import current_app
+
+    data = request.get_json(silent=True) or {}
+    theme = SettingsService.set_theme(
+        current_app._get_current_object(),
+        data.get("theme", ""),
+    )
+    return jsonify({"theme": theme})

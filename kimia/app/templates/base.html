@@ -1,92 +1,87 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" class="{{ ui_theme }}" data-theme="{{ ui_theme }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="KIMIA — AI-Powered Chemistry Research Platform" />
   <title>{% block title %}KIMIA{% endblock %}</title>
 
-  <!-- TailwindCSS (compiled output) -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}" />
-  <!-- Custom overrides -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <!-- Favicon -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}" />
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}" />
 
   {% block head_extra %}{% endblock %}
 </head>
-<body class="bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 antialiased transition-colors duration-200">
+<body class="ide-shell antialiased overflow-hidden" data-page-title="{% block page_title %}Dashboard{% endblock %}" data-page-path="{{ request.path }}">
 
-  <!-- ============================================================ -->
-  <!-- Persistent theme script (runs before DOM paint)              -->
-  <!-- ============================================================ -->
   <script>
     (function() {
-      var stored = localStorage.getItem('molecular-theme');
-      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var theme = stored || (prefersDark ? 'dark' : 'light');
+      var theme = {{ ui_theme | tojson }};
       document.documentElement.setAttribute('data-theme', theme);
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+      window.__KIMIA_THEME__ = theme;
     })();
   </script>
 
-  <!-- ============================================================ -->
-  <!-- Layout wrapper                                               -->
-  <!-- ============================================================ -->
-  <div class="flex h-screen overflow-hidden">
+  <div class="flex h-screen w-screen overflow-hidden">
 
-    {# -- Sidebar ------------------------------------------------- #}
     {% include 'sidebar.html' %}
 
-    <!-- ========================================================== -->
-    <!-- Main content area                                          -->
-    <!-- ========================================================== -->
-    <div class="flex flex-col flex-1 min-w-0">
+    <div class="flex flex-col flex-1 min-w-0" id="ide-center">
 
-      {# -- Top navigation bar ------------------------------------ #}
-      {% include 'navbar.html' %}
+      {% include 'tabbar.html' %}
 
-      <!-- Page content -->
-      <main class="flex-1 overflow-y-auto p-6 lg:p-8">
-        {% block flash_messages %}
-          {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-              <div class="space-y-2 mb-6">
-                {% for category, message in messages %}
-                  <div class="flash-message flash-{{ category }} rounded-lg px-4 py-3 text-sm font-medium
-                    {% if category == 'error' %}bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300
-                    {% elif category == 'success' %}bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300
-                    {% elif category == 'info' %}bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300
-                    {% else %}bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300
-                    {% endif %}">
-                    {{ message }}
-                  </div>
-                {% endfor %}
-              </div>
-            {% endif %}
-          {% endwith %}
-        {% endblock %}
+      <main class="ide-editor flex-1 overflow-y-auto overflow-x-hidden" id="ide-main">
+        <div class="ide-editor-inner">
+          {% block flash_messages %}
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                <div class="space-y-1.5 mb-4">
+                  {% for category, message in messages %}
+                    <div class="flash-message rounded-md px-3 py-2 text-xs font-medium border
+                      {% if category == 'error' %}bg-red-950/40 text-red-300 border-red-900/50
+                      {% elif category == 'success' %}bg-emerald-950/40 text-emerald-300 border-emerald-900/50
+                      {% elif category == 'info' %}bg-violet-950/40 text-violet-300 border-violet-900/50
+                      {% else %}bg-zinc-900 text-zinc-300 border-zinc-800
+                      {% endif %}">
+                      {{ message }}
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endwith %}
+          {% endblock %}
 
-        {% block content %}
-          <!-- Page-specific content goes here -->
-        {% endblock %}
+          {% block content %}{% endblock %}
+        </div>
       </main>
+
+      <footer class="ide-statusbar">
+        <div class="flex items-center gap-3">
+          <span class="font-medium">{{ app_name }}</span>
+          <span class="opacity-70">Research IDE</span>
+        </div>
+        <div class="flex items-center gap-3 opacity-80">
+          <span id="ide-status-context" class="truncate max-w-[240px]"></span>
+          <button type="button" id="ide-status-palette" class="hover:underline">⌘K</button>
+          <button type="button" id="ide-status-ai" class="hover:underline">AI</button>
+        </div>
+      </footer>
     </div>
+
+    {% include '_ai_panel.html' %}
   </div>
 
-  <!-- ============================================================ -->
-  <!-- Global JavaScript                                            -->
-  <!-- ============================================================ -->
+  {% include '_command_palette.html' %}
+
   <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/ide.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/ai-panel.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/command-palette.js') }}"></script>
   <script src="{{ url_for('static', filename='js/main.js') }}"></script>
   {% block scripts %}{% endblock %}
-
-  {# -- Floating AI assistant (global) ------------------------------- #}
-  {% include '_ai_widget.html' %}
 </body>
 </html>

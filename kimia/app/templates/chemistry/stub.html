@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title }} — KIMIA{% endblock %}
+{% block page_title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="ide-card max-w-2xl">
+  <div class="ide-card-header">
+    <span>{{ page_title }}</span>
+    <span class="text-2xs font-normal normal-case tracking-normal" style="color: var(--ide-subtle)">{{ page }}</span>
+  </div>
+  <div class="ide-card-body space-y-4">
+    <p class="text-xs" style="color: var(--ide-muted)">
+      This module opens in the research IDE shell. Full cheminformatics backends (RDKit, PubChem, ChEMBL) can be wired to this view.
+    </p>
+    <div class="ide-code-block text-2xs">
+      <div><span class="ide-code-line-num">1</span># {{ page_title }}</div>
+      <div><span class="ide-code-line-num">2</span># status: awaiting backend integration</div>
+      <div><span class="ide-code-line-num">3</span></div>
+      <div><span class="ide-code-line-num">4</span>from kimia.chemistry import {{ page }}</div>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <a href="{{ url_for('projects.list_projects') }}" class="btn-primary">Open workspace</a>
+      <a href="{{ url_for('chemistry.properties_page') }}" class="btn-secondary">Molecular properties</a>
+      <button type="button" class="btn-secondary" onclick="window.KimiaIDE && window.KimiaIDE.openPalette()">Command palette</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
